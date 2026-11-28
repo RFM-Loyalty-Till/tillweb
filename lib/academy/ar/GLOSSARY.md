@@ -18,10 +18,11 @@ The videos show Till in English. Till also has an Arabic interface, so staff may
 
 - Name a button, tab or field with **Till's own Arabic label**, in «…».
 - The **first time** a label appears in a guide, add the English label from the video in
-  parentheses after it: `اضغط على «الدفع» (Pay)`. After that, Arabic only.
+  parentheses after it: `اضغط على «الدفع» (Pay)`. Do the same the first time it appears in
+  the steps, because that is where staff compare with the video. After that, Arabic only.
 - If Till has no Arabic label for it, write the English label on its own: `اضغط على BUMP`.
-- Till's own labels are in the product's translation files. A lookup of every English label and
-  its Arabic is kept with the translation working files (`product-labels.en-ar.json`). Use it;
+- Till's own labels are in the POS dashboard repository, under `src/i18n/locales/en` and
+  `src/i18n/locales/ar` (same keys in both). Look the English label up there and use its Arabic;
   do not invent a different word for something Till already names.
 - Demo data stays as it appears in the video, in Latin letters: Iced Latte, Banoffee Pie,
   Sara Ahmed, Table 61 (Academy), LUNCH10, ORD-… numbers.

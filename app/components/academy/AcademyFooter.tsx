@@ -1,27 +1,27 @@
 import Link from 'next/link'
+import { libraryPath, type AcademyUi } from '@/lib/academy/i18n'
 import s from './academy.module.css'
 
-export default function AcademyFooter() {
+export default function AcademyFooter({ ui }: { ui: AcademyUi }) {
   return (
     <footer className={s.foot}>
       <div className={`${s.wrap} ${s.footInner}`}>
         <p className={s.footNote}>
-          <strong>Till Academy</strong>
-          Videos and written guides for Till CloudPOS. Your viewed marks are kept in this browser, on this
-          device, and are not sent to Till.
+          <strong>{ui.footer.title}</strong>
+          {ui.footer.note}
         </p>
         <ul className={s.footLinks}>
           <li>
-            <Link href="/academy">All guides</Link>
+            <Link href={libraryPath(ui.locale)}>{ui.footer.allGuides}</Link>
           </li>
           <li>
-            <Link href="/knowledge-base">Knowledge Base</Link>
+            <Link href="/knowledge-base">{ui.footer.knowledgeBase}</Link>
           </li>
           <li>
-            <Link href="/contact">Contact</Link>
+            <Link href="/contact">{ui.footer.contact}</Link>
           </li>
           <li>
-            <Link href="/">Till website</Link>
+            <Link href="/">{ui.footer.website}</Link>
           </li>
         </ul>
       </div>

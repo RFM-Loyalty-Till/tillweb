@@ -2,6 +2,7 @@
 // library page can filter in the browser without loading the full guides.
 
 import { LEVEL_ORDER, ROLE_ORDER } from './format'
+import type { AcademyLocale } from './i18n'
 import type { AcademyLevel, AcademyRole, AcademyTopic } from './types'
 
 /** What the library needs to list, filter and search one guide. */
@@ -15,6 +16,15 @@ export interface LibraryEntry {
   tags: string[]
   seconds: number
   steps: { title: string; detail: string }[]
+  /**
+   * The language the title, summary and steps are written in, when it is not the language
+   * of the page: 'en' for a guide shown in English on the Arabic pages until it is translated.
+   */
+  lang?: AcademyLocale
+  /** Translated pages: the English title. Searched, and shown when it is what matched. */
+  titleEn?: string
+  /** Translated pages: the label of each tag in the page language, in the order of `tags`. */
+  tagLabels?: string[]
 }
 
 export type ViewedFilter = 'todo' | 'done'
@@ -90,15 +100,58 @@ export function hasFilters(filters: LibraryFilters): boolean {
 
 /* ── Search ───────────────────────────────────────────────── */
 
-/** Lowercase and flatten punctuation without changing length, so match positions line up. */
+// Arabic letters, as a character-class body. Marks and tatweel are folded away before matching.
+const ARABIC = '\\u0621-\\u064a\\u066e-\\u06d3'
+const WORD = `a-z0-9${ARABIC}`
+const ARABIC_LETTER = new RegExp(`[${ARABIC}]`)
+const WORD_CHAR = new RegExp(`[${WORD}]`)
+const NOT_WORD = new RegExp(`[^${WORD}']+`)
+// Tashkeel, the small Quranic marks and tatweel: written or not, the word is the same.
+const ARABIC_MARKS = /[ً-ٰٟۖ-ۭـ]/
+const ARABIC_MARKS_ALL = new RegExp(ARABIC_MARKS.source, 'g')
+
+/**
+ * Lowercase and flatten spelling variants without changing length, so match positions line up.
+ * Arabic is written loosely: any alef for any other, haa for taa marbuta, yaa for alef maqsura.
+ */
 export function normalize(text: string): string {
-  return text.toLowerCase().replace(/[’‘`]/g, "'").replace(/[-/]/g, ' ')
+  return text
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[-/]/g, ' ')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/[ىی]/g, 'ي')
+    .replace(/ک/g, 'ك')
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+}
+
+/**
+ * The text as search sees it: normalised, with Arabic marks and tatweel removed. `at` maps
+ * each position in `flat` back to the original text (null when nothing was removed).
+ */
+function fold(text: string): { flat: string; at: number[] | null } {
+  const same = normalize(text)
+  if (!ARABIC_MARKS.test(same)) return { flat: same, at: null }
+  let flat = ''
+  const at: number[] = []
+  for (let i = 0; i < same.length; i += 1) {
+    if (ARABIC_MARKS.test(same[i])) continue
+    flat += same[i]
+    at.push(i)
+  }
+  at.push(same.length)
+  return { flat, at }
+}
+
+function flatten(text: string): string {
+  return normalize(text).replace(ARABIC_MARKS_ALL, '')
 }
 
 /** Split what was typed into words to look for. "refunds" also looks for "refund". */
 export function queryTerms(q: string): string[] {
-  const words = normalize(q)
-    .split(/[^a-z0-9']+/)
+  const words = flatten(q)
+    .split(NOT_WORD)
     .filter((word) => word.length > 0)
   return Array.from(new Set(words)).slice(0, 6)
 }
@@ -108,6 +161,7 @@ export function queryTerms(q: string): string[] {
  * Matching is by word start, so a stem is enough.
  */
 function variants(term: string): string[] {
+  if (ARABIC_LETTER.test(term)) return arabicVariants(term)
   let stem = term
   if (term.length > 5 && term.endsWith('ing')) stem = term.slice(0, -3)
   else if (term.length > 4 && (term.endsWith('er') || term.endsWith('ed') || term.endsWith('es'))) stem = term.slice(0, -2)
@@ -116,6 +170,25 @@ function variants(term: string): string[] {
   return stem === term ? [term] : [term, stem]
 }
 
+/**
+ * Arabic joins "the", "and" and short prepositions to the front of a word and marks plurals
+ * and the feminine at the end. Typed "الطاولات" also looks for "طاولات" and "طاول", so it
+ * finds "طاولة" and "للطاولة". The text side is handled by ARABIC_PREFIX below.
+ */
+function arabicVariants(term: string): string[] {
+  const found = [term]
+  const article = /^[وف]?(?:ال|لل|بال|كال)(.{2,})$/.exec(term)
+  const bare = article ? article[1] : term
+  const ending = /^(.{3,}?)(?:ات|ون|ين|ه)$/.exec(bare)
+  for (const variant of [bare, ending ? ending[1] : bare]) {
+    if (!found.includes(variant)) found.push(variant)
+  }
+  return found
+}
+
+// "و" or "ف", then "ب", "ك" or "ل", then the article (which shrinks to "ل" after "ل").
+const ARABIC_PREFIX = '[وف]?[بكل]?(?:ال|ل)?'
+
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -123,21 +196,27 @@ function escapeRegExp(text: string): string {
 /**
  * Matches a term at the start of a word, so "tip" finds "tips" but not "multiple".
  * Group 1 is the character before the word (no lookbehind: older iPhones lack it).
+ * An Arabic term may also follow the joined prefixes: "دفع" finds "الدفع" and "بالدفع".
  */
 function termPattern(term: string, flags = ''): RegExp {
   const body = variants(term).map(escapeRegExp).join('|')
-  return new RegExp(`(^|[^a-z0-9])(?:${body})`, flags)
+  const prefix = ARABIC_LETTER.test(term) ? ARABIC_PREFIX : ''
+  return new RegExp(`(^|[^${WORD}])${prefix}(?:${body})`, flags)
 }
 
-function has(text: string, term: string): boolean {
-  return termPattern(term).test(normalize(text))
+function has(text: string | undefined, term: string): boolean {
+  return text !== undefined && termPattern(term).test(flatten(text))
 }
 
 export interface SearchHit {
   entry: LibraryEntry
   score: number
   /** Why this guide matched, when the title and summary do not show it. */
-  reason: { kind: 'step'; index: number; title: string } | { kind: 'tag'; tag: string } | null
+  reason:
+    | { kind: 'step'; index: number; title: string }
+    | { kind: 'tag'; tag: string }
+    | { kind: 'title'; title: string }
+    | null
 }
 
 const WEIGHT = { title: 12, tag: 7, summary: 5, stepTitle: 3, stepDetail: 1 }
@@ -155,16 +234,22 @@ export function searchEntries(entries: LibraryEntry[], q: string): SearchHit[] {
     let tagHit: string | null = null
     let stepHit: number | null = null
     let stepHitInTitle = false
+    let englishTitleHit = false
 
     for (const term of terms) {
       const inTitle = has(entry.title, term)
+      // Staff often know the English name of a button, so the English title counts too.
+      const inEnglishTitle = !inTitle && has(entry.titleEn, term)
       const inSummary = has(entry.summary, term)
-      const tag = entry.tags.find((candidate) => has(candidate, term)) ?? null
+      const tagIndex = entry.tags.findIndex(
+        (candidate, index) => has(candidate, term) || has(entry.tagLabels?.[index], term),
+      )
+      const tag = tagIndex >= 0 ? entry.tags[tagIndex] : null
       const stepTitleIndex = entry.steps.findIndex((step) => has(step.title, term))
       const stepDetailIndex = entry.steps.findIndex((step) => has(step.detail, term))
 
       const best = Math.max(
-        inTitle ? WEIGHT.title : 0,
+        inTitle || inEnglishTitle ? WEIGHT.title : 0,
         tag ? WEIGHT.tag : 0,
         inSummary ? WEIGHT.summary : 0,
         stepTitleIndex >= 0 ? WEIGHT.stepTitle : 0,
@@ -177,6 +262,7 @@ export function searchEntries(entries: LibraryEntry[], q: string): SearchHit[] {
       score += best
       if (!inTitle && !inSummary) {
         shownInHeading = false
+        if (inEnglishTitle) englishTitleHit = true
         if (tag && !tagHit) tagHit = tag
         if (stepTitleIndex >= 0 && !stepHitInTitle) {
           stepHit = stepTitleIndex
@@ -190,7 +276,8 @@ export function searchEntries(entries: LibraryEntry[], q: string): SearchHit[] {
 
     let reason: SearchHit['reason'] = null
     if (!shownInHeading) {
-      if (stepHit !== null) reason = { kind: 'step', index: stepHit, title: entry.steps[stepHit].title }
+      if (englishTitleHit && entry.titleEn) reason = { kind: 'title', title: entry.titleEn }
+      else if (stepHit !== null) reason = { kind: 'step', index: stepHit, title: entry.steps[stepHit].title }
       else if (tagHit) reason = { kind: 'tag', tag: tagHit }
     }
     hits.push({ entry, score, reason })
@@ -203,11 +290,17 @@ export function searchEntries(entries: LibraryEntry[], q: string): SearchHit[] {
 export function highlightParts(text: string, q: string): { text: string; match: boolean }[] {
   const terms = queryTerms(q)
   if (terms.length === 0) return [{ text, match: false }]
-  const flat = normalize(text)
+  const { flat, at } = fold(text)
   const spans: [number, number][] = []
   for (const term of terms) {
+    const arabic = ARABIC_LETTER.test(term)
     for (const found of flat.matchAll(termPattern(term, 'g'))) {
-      spans.push([found.index + found[1].length, found.index + found[0].length])
+      const start = found.index + found[1].length
+      let end = found.index + found[0].length
+      // Arabic letters join, and a highlight that stops inside a word would break the joins.
+      // Mark the whole word, prefix and ending included.
+      if (arabic) while (end < flat.length && WORD_CHAR.test(flat[end])) end += 1
+      spans.push(at ? [at[start], at[end]] : [start, end])
     }
   }
   if (spans.length === 0) return [{ text, match: false }]

@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { formatLength, guidePath } from '@/lib/academy/format'
 import type { AcademyTopic } from '@/lib/academy/types'
+import { textAttrs, type AcademyLocale } from '@/lib/academy/i18n'
+import { useUi } from './locale'
 import { resetViewed, useViewed } from './viewedStore'
 import s from './academy.module.css'
 
@@ -13,6 +15,8 @@ interface ProgressGuide {
   title: string
   seconds: number
   topic: AcademyTopic
+  /** Set when the title is not in the page language. */
+  lang?: AcademyLocale
 }
 
 /**
@@ -20,6 +24,8 @@ interface ProgressGuide {
  * guide grouped by topic, the next guide to watch, and the finished state with a reset.
  */
 export default function ProgressPanel({ guides }: { guides: ProgressGuide[] }) {
+  const ui = useUi()
+  const t = ui.progress
   const { ready, viewed, saved } = useViewed()
   const [confirming, setConfirming] = useState(false)
 
@@ -35,20 +41,20 @@ export default function ProgressPanel({ guides }: { guides: ProgressGuide[] }) {
     else groups.push([guide])
   }
 
-  const countText = !ready ? `${total} guides to view` : complete ? `All ${total} guides viewed` : `${done} of ${total} viewed`
+  const countText = !ready ? t.toView(total) : complete ? t.allViewed(total) : t.viewedOf(done, total)
 
   return (
-    <section className={s.progress} aria-label="Your progress">
+    <section className={s.progress} aria-label={t.label}>
       <div className={s.progressLine}>
         <p className={complete ? s.doneTitle : s.progressCount}>{countText}</p>
         {ready && done > 0 && !confirming && (
           <button type="button" className={s.textBtn} onClick={() => setConfirming(true)}>
-            {complete ? 'Start again' : 'Reset'}
+            {complete ? t.startAgain : t.reset}
           </button>
         )}
       </div>
 
-      <div className={s.meter} role="img" aria-label={ready ? `${done} of ${total} guides viewed` : `${total} guides`}>
+      <div className={s.meter} role="img" aria-label={ready ? t.meterLabel(done, total) : t.meterIdle(total)}>
         {groups.map((group) => (
           <span key={group[0].topic} className={s.meterGroup} style={{ flex: group.length }}>
             {group.map((guide) => (
@@ -59,32 +65,32 @@ export default function ProgressPanel({ guides }: { guides: ProgressGuide[] }) {
       </div>
 
       {complete ? (
-        <p className={s.doneText}>
-          You have seen every guide. They stay here for when you need to check a step.
-        </p>
+        <p className={s.doneText}>{t.doneText}</p>
       ) : (
         next && (
-          <Link href={guidePath(next.slug)} className={s.nextUp}>
-            <span className={s.nextLabel}>{done === 0 ? 'Start here' : 'Next for you'}</span>
-            <span className={s.nextTitle}>{next.title}</span>
+          <Link href={guidePath(next.slug, ui.locale)} className={s.nextUp}>
+            <span className={s.nextLabel}>{done === 0 ? t.startHere : t.nextForYou}</span>
+            <span className={s.nextTitle} {...textAttrs(next.lang, ui.locale)}>
+              {next.title}
+            </span>
             <span className={s.nextGo}>
-              <span className={s.num}>{formatLength(next.seconds)}</span>
-              <ArrowRight aria-hidden="true" size={16} />
+              <span className={s.num} dir="ltr">
+                {formatLength(next.seconds)}
+              </span>
+              <ArrowRight className={s.mirror} aria-hidden="true" size={16} />
             </span>
           </Link>
         )
       )}
 
       {ready && !saved && (
-        <p className={s.progressNote}>
-          This browser is not saving your viewed marks. They will clear when you close the page.
-        </p>
+        <p className={s.progressNote}>{t.notSaved}</p>
       )}
 
       <div aria-live="polite">
         {confirming && (
           <div className={s.confirm}>
-            <p>Clear the viewed marks on this device?</p>
+            <p>{t.confirm}</p>
             <button
               type="button"
               className={s.textBtn}
@@ -93,10 +99,10 @@ export default function ProgressPanel({ guides }: { guides: ProgressGuide[] }) {
                 setConfirming(false)
               }}
             >
-              Clear marks
+              {t.clear}
             </button>
             <button type="button" className={s.textBtn} onClick={() => setConfirming(false)}>
-              Keep them
+              {t.keep}
             </button>
           </div>
         )}

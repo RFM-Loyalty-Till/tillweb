@@ -1,6 +1,7 @@
 // Till Academy: labels and formatting. No guide content is imported here, so client
 // components can use this file without pulling the guides into the browser bundle.
 
+import { libraryPath, type AcademyLocale } from './i18n'
 import type { AcademyLevel, AcademyRole } from './types'
 
 export const ROLE_ORDER: AcademyRole[] = ['cashier', 'waiter', 'kitchen', 'manager', 'owner']
@@ -106,8 +107,9 @@ export function stepCount(count: number): string {
   return `${count} ${count === 1 ? 'step' : 'steps'}`
 }
 
-export function guidePath(slug: string): string {
-  return `/academy/${slug}`
+/** A guide's address: /academy/<slug>, or /academy/ar/<slug> in Arabic. */
+export function guidePath(slug: string, locale: AcademyLocale = 'en'): string {
+  return `${libraryPath(locale)}/${slug}`
 }
 
 /** A clean crop of the screen the guide is about, used in the library list. */

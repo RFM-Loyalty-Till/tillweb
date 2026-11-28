@@ -3,16 +3,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
-import {
-  formatLength,
-  guidePath,
-  guideThumb,
-  levelLabel,
-  listRoles,
-  spokenLength,
-} from '@/lib/academy/format'
+import { formatLength, guidePath, guideThumb } from '@/lib/academy/format'
+import { textAttrs, type AcademyLocale } from '@/lib/academy/i18n'
 import { highlightParts, type SearchHit } from '@/lib/academy/search'
 import type { AcademyLevel, AcademyRole } from '@/lib/academy/types'
+import { useUi } from './locale'
 import { useViewed } from './viewedStore'
 import s from './academy.module.css'
 
@@ -23,6 +18,8 @@ export interface GuideRowData {
   roles: AcademyRole[]
   level: AcademyLevel
   seconds: number
+  /** Set when the title and summary are not in the page language. */
+  lang?: AcademyLocale
 }
 
 function Highlight({ text, q }: { text: string; q?: string }) {
@@ -48,9 +45,12 @@ export default function GuideRow({
   reason?: SearchHit['reason']
   headingLevel?: 3 | 4
 }) {
+  const ui = useUi()
   const { ready, viewed } = useViewed()
   const isViewed = viewed.has(guide.slug)
   const Heading = headingLevel === 3 ? 'h3' : 'h4'
+  const href = guidePath(guide.slug, ui.locale)
+  const foreign = textAttrs(guide.lang, ui.locale)
 
   return (
     <li className={s.row}>
@@ -64,40 +64,54 @@ export default function GuideRow({
         />
       </span>
       <div className={s.rowText}>
-        <Heading className={s.rowTitle}>
-          <Link href={guidePath(guide.slug)} className={s.rowLink}>
+        <Heading className={s.rowTitle} {...foreign}>
+          <Link href={href} className={s.rowLink}>
             <Highlight text={guide.title} q={q} />
           </Link>
         </Heading>
-        <p className={s.rowSummary}>
+        <p className={s.rowSummary} {...foreign}>
           <Highlight text={guide.summary} q={q} />
         </p>
         {reason?.kind === 'step' && (
           <p className={s.rowWhy}>
-            <Link href={`${guidePath(guide.slug)}#step-${reason.index + 1}`}>
-              Step {reason.index + 1}: <Highlight text={reason.title} q={q} />
+            <Link href={`${href}#step-${reason.index + 1}`}>
+              {ui.row.step(reason.index + 1)}
+              <bdi {...foreign}>
+                <Highlight text={reason.title} q={q} />
+              </bdi>
             </Link>
           </p>
         )}
         {reason?.kind === 'tag' && (
           <p className={s.rowWhy}>
             <span>
-              Tagged <Highlight text={reason.tag.replace(/-/g, ' ')} q={q} />
+              {ui.row.tagged}
+              <Highlight text={ui.tagLabel(reason.tag)} q={q} />
+            </span>
+          </p>
+        )}
+        {/* An Arabic page found by its English name: show the name that matched. */}
+        {reason?.kind === 'title' && (
+          <p className={s.rowWhy}>
+            <span lang="en" dir="ltr">
+              <Highlight text={reason.title} q={q} />
             </span>
           </p>
         )}
       </div>
       <p className={s.rowMeta}>
         <span className={s.rowLen}>
-          <span aria-hidden="true">{formatLength(guide.seconds)}</span>
-          <span className={s.srOnly}>{spokenLength(guide.seconds)}</span>
+          <span aria-hidden="true" dir="ltr">
+            {formatLength(guide.seconds)}
+          </span>
+          <span className={s.srOnly}>{ui.spokenLength(guide.seconds)}</span>
         </span>
-        <span className={s.rowLevel}>{levelLabel[guide.level]}</span>
-        <span className={s.rowRoles}>{listRoles(guide.roles)}</span>
+        <span className={s.rowLevel}>{ui.levelLabel[guide.level]}</span>
+        <span className={s.rowRoles}>{ui.listRoles(guide.roles)}</span>
       </p>
       <span className={s.mark} data-on={isViewed} data-ready={ready}>
         <Check aria-hidden="true" strokeWidth={3} />
-        {ready && <span className={s.srOnly}>{isViewed ? 'Viewed' : 'Not viewed yet'}</span>}
+        {ready && <span className={s.srOnly}>{isViewed ? ui.row.viewed : ui.row.notViewed}</span>}
       </span>
     </li>
   )

@@ -2,15 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
-import {
-  LEVEL_ORDER,
-  ROLE_ORDER,
-  formatMinutes,
-  guideCount,
-  levelLabel,
-  roleLabel,
-  tagLabel,
-} from '@/lib/academy/format'
+import { LEVEL_ORDER, ROLE_ORDER } from '@/lib/academy/format'
+import { libraryPath } from '@/lib/academy/i18n'
 import {
   EMPTY_FILTERS,
   countOptions,
@@ -25,13 +18,11 @@ import {
 } from '@/lib/academy/search'
 import type { AcademyLevel, AcademyRole, AcademyTopic, AcademyTopicInfo } from '@/lib/academy/types'
 import GuideRow from './GuideRow'
+import { useUi } from './locale'
 import { useViewed } from './viewedStore'
 import s from './academy.module.css'
 
-const VIEWED_OPTIONS: { value: ViewedFilter; label: string }[] = [
-  { value: 'todo', label: 'Not viewed' },
-  { value: 'done', label: 'Viewed' },
-]
+const VIEWED_VALUES: ViewedFilter[] = ['todo', 'done']
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
@@ -47,6 +38,9 @@ export default function Library({
   tags: string[]
   initialFilters: LibraryFilters
 }) {
+  const ui = useUi()
+  const t = ui.library
+  const viewedOptions = VIEWED_VALUES.map((value) => ({ value, label: value === 'todo' ? t.notViewed : t.viewed }))
   const [filters, setFilters] = useState<LibraryFilters>(initialFilters)
   const [copy, setCopy] = useState<CopyState>('idle')
   // Phones keep the four pickers behind one button so the list starts on the first screen.
@@ -134,7 +128,7 @@ export default function Library({
         <form
           className={s.search}
           role="search"
-          action="/academy"
+          action={libraryPath(ui.locale)}
           method="get"
           onSubmit={(event) => {
             event.preventDefault()
@@ -142,7 +136,7 @@ export default function Library({
           }}
         >
           <label htmlFor="academy-search" className={s.srOnly}>
-            Search guides
+            {t.search}
           </label>
           <Search className={s.searchIcon} aria-hidden="true" />
           <input
@@ -160,7 +154,7 @@ export default function Library({
                 searchRef.current?.form?.scrollIntoView({ block: 'start' })
               }
             }}
-            placeholder="Search guides"
+            placeholder={t.search}
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
@@ -171,7 +165,7 @@ export default function Library({
             <button
               type="button"
               className={s.searchClear}
-              aria-label="Clear search"
+              aria-label={t.clearSearch}
               onClick={() => {
                 set({ q: '' })
                 searchRef.current?.focus()
@@ -190,7 +184,7 @@ export default function Library({
             onClick={() => setPickersOpen((open) => !open)}
           >
             <SlidersHorizontal aria-hidden="true" size={18} />
-            <span>{pickerCount > 0 ? `Filters (${pickerCount})` : 'Filters'}</span>
+            <span>{pickerCount > 0 ? t.filtersOn(pickerCount) : t.filters}</span>
           </button>
         </div>
 
@@ -198,12 +192,12 @@ export default function Library({
         <div className={s.selects} id="academy-pickers" data-open={pickersOpen}>
           <select
             className={s.select}
-            aria-label="Topic"
+            aria-label={t.topic}
             data-on={filters.topic !== null}
             value={filters.topic ?? ''}
             onChange={(event) => set({ topic: (event.target.value || null) as AcademyTopic | null })}
           >
-            <option value="">All topics</option>
+            <option value="">{t.allTopics}</option>
             {topics.map((topic) => (
               <option key={topic.slug} value={topic.slug} disabled={isDeadEnd('topic', topic.slug)}>
                 {`${topic.name}${filters.topic === topic.slug ? '' : ` (${countOf(counts.topic, topic.slug)})`}`}
@@ -212,41 +206,41 @@ export default function Library({
           </select>
           <select
             className={s.select}
-            aria-label="Role"
+            aria-label={t.role}
             data-on={filters.role !== null}
             value={filters.role ?? ''}
             onChange={(event) => set({ role: (event.target.value || null) as AcademyRole | null })}
           >
-            <option value="">All roles</option>
+            <option value="">{t.allRoles}</option>
             {ROLE_ORDER.map((role) => (
               <option key={role} value={role} disabled={isDeadEnd('role', role)}>
-                {`${roleLabel[role]}${filters.role === role ? '' : ` (${countOf(counts.role, role)})`}`}
+                {`${ui.roleLabel[role]}${filters.role === role ? '' : ` (${countOf(counts.role, role)})`}`}
               </option>
             ))}
           </select>
           <select
             className={s.select}
-            aria-label="Level"
+            aria-label={t.level}
             data-on={filters.level !== null}
             value={filters.level ?? ''}
             onChange={(event) => set({ level: (event.target.value || null) as AcademyLevel | null })}
           >
-            <option value="">All levels</option>
+            <option value="">{t.allLevels}</option>
             {LEVEL_ORDER.map((level) => (
               <option key={level} value={level} disabled={isDeadEnd('level', level)}>
-                {`${levelLabel[level]}${filters.level === level ? '' : ` (${countOf(counts.level, level)})`}`}
+                {`${ui.levelLabel[level]}${filters.level === level ? '' : ` (${countOf(counts.level, level)})`}`}
               </option>
             ))}
           </select>
           <select
             className={s.select}
-            aria-label="Viewed or not"
+            aria-label={t.viewedOrNot}
             data-on={filters.show !== null}
             value={filters.show ?? ''}
             onChange={(event) => set({ show: (event.target.value || null) as ViewedFilter | null })}
           >
-            <option value="">Viewed or not</option>
-            {VIEWED_OPTIONS.map((option) => (
+            <option value="">{t.viewedOrNot}</option>
+            {viewedOptions.map((option) => (
               <option key={option.value} value={option.value} disabled={ready && isDeadEnd('show', option.value)}>
                 {`${option.label}${ready && filters.show !== option.value ? ` (${countOf(counts.show, option.value)})` : ''}`}
               </option>
@@ -258,7 +252,7 @@ export default function Library({
         <div className={s.railGroups}>
           <div className={s.group} role="group" aria-labelledby="filter-topic">
             <p id="filter-topic" className={s.groupLabel}>
-              Topic
+              {t.topic}
             </p>
             <ul className={s.options}>
               {topics.map((topic) => {
@@ -275,7 +269,7 @@ export default function Library({
                       <span>{topic.name}</span>
                       <span className={s.optionCount}>
                         {count}
-                        <span className={s.srOnly}> guides</span>
+                        <span className={s.srOnly}>{t.countSuffix}</span>
                       </span>
                     </button>
                   </li>
@@ -286,7 +280,7 @@ export default function Library({
 
           <div className={s.group} role="group" aria-labelledby="filter-role">
             <p id="filter-role" className={s.groupLabel}>
-              Role
+              {t.role}
             </p>
             <ul className={s.chips}>
               {ROLE_ORDER.map((role) => (
@@ -298,7 +292,7 @@ export default function Library({
                     disabled={countOf(counts.role, role) === 0 && filters.role !== role}
                     onClick={() => toggle('role', role)}
                   >
-                    {roleLabel[role]}
+                    {ui.roleLabel[role]}
                   </button>
                 </li>
               ))}
@@ -307,7 +301,7 @@ export default function Library({
 
           <div className={s.group} role="group" aria-labelledby="filter-level">
             <p id="filter-level" className={s.groupLabel}>
-              Level
+              {t.level}
             </p>
             <ul className={s.chips}>
               {LEVEL_ORDER.map((level) => (
@@ -319,7 +313,7 @@ export default function Library({
                     disabled={countOf(counts.level, level) === 0 && filters.level !== level}
                     onClick={() => toggle('level', level)}
                   >
-                    {levelLabel[level]}
+                    {ui.levelLabel[level]}
                   </button>
                 </li>
               ))}
@@ -328,10 +322,10 @@ export default function Library({
 
           <div className={s.group} role="group" aria-labelledby="filter-viewed">
             <p id="filter-viewed" className={s.groupLabel}>
-              Your progress
+              {t.yourProgress}
             </p>
             <ul className={s.chips}>
-              {VIEWED_OPTIONS.map((option) => (
+              {viewedOptions.map((option) => (
                 <li key={option.value}>
                   <button
                     type="button"
@@ -352,7 +346,7 @@ export default function Library({
       <div className={s.results}>
         <div className={s.tagBar} role="group" aria-labelledby="filter-tags">
           <p id="filter-tags" className={s.tagBarLabel}>
-            Tags
+            {t.tags}
           </p>
           <ul className={s.chips}>
             {tagChips.map((tag) => (
@@ -364,7 +358,7 @@ export default function Library({
                   disabled={countOf(counts.tag, tag) === 0 && filters.tag !== tag}
                   onClick={() => toggle('tag', tag)}
                 >
-                  {tagLabel(tag)}
+                  {ui.tagLabel(tag)}
                 </button>
               </li>
             ))}
@@ -373,25 +367,19 @@ export default function Library({
 
         <div className={s.status}>
           <p role="status">
-            {filtered
-              ? `${hits.length} of ${guideCount(entries.length)}${query ? ` for “${query}”` : ''}`
-              : `${guideCount(entries.length)}, in the order to learn them`}
+            {filtered ? t.statusFiltered(hits.length, entries.length, query) : t.statusAll(entries.length)}
           </p>
           {filtered && (
             <div className={s.statusActions}>
               {hits.length > 0 && (
                 <button type="button" className={s.textBtn} onClick={copyLink}>
                   <span aria-live="polite">
-                    {copy === 'copied'
-                      ? 'Link copied'
-                      : copy === 'failed'
-                        ? 'Copy the address from your browser'
-                        : 'Copy link to this list'}
+                    {copy === 'copied' ? t.linkCopied : copy === 'failed' ? t.copyFailed : t.copyLink}
                   </span>
                 </button>
               )}
               <button type="button" className={s.textBtn} onClick={clearAll}>
-                Clear all
+                {t.clearAll}
               </button>
             </div>
           )}
@@ -399,29 +387,29 @@ export default function Library({
 
         {hits.length === 0 ? (
           <div className={s.empty}>
-            <h2 className={s.h2}>No guides match</h2>
+            <h2 className={s.h2}>{t.emptyTitle}</h2>
             <p>
               {query
-                ? `Nothing matches “${query}”${filtersToQuery({ ...filters, q: '' }) ? ' with the filters you chose' : ''}. Try one plain word, such as refund, split or table.`
+                ? t.emptyQuery(query, filtersToQuery({ ...filters, q: '' }) !== '')
                 : filters.show === 'todo'
-                  ? 'You have viewed every guide in this list.'
-                  : 'No guide fits every filter you chose. Remove one to see more.'}
+                  ? t.emptyTodo
+                  : t.emptyFilters}
             </p>
             <div className={s.emptyActions}>
               {query && filtersToQuery({ ...filters, q: '' }) !== '' && (
                 <button type="button" className={s.btn} onClick={() => set({ ...EMPTY_FILTERS, q: filters.q })}>
-                  Search all guides
+                  {t.searchAll}
                 </button>
               )}
               <button type="button" className={`${s.btn} ${s.btnSolid}`} onClick={clearAll}>
-                Show all {entries.length} guides
+                {t.showAll(entries.length)}
               </button>
             </div>
           </div>
         ) : query ? (
           // A search: best match first.
           <div className={s.flat}>
-            <h2 className={s.srOnly}>Search results</h2>
+            <h2 className={s.srOnly}>{t.searchResults}</h2>
             <ol className={s.rows}>
               {hits.map((hit) => (
                 <GuideRow key={hit.entry.slug} guide={hit.entry} q={query} reason={hit.reason} />
@@ -441,7 +429,7 @@ export default function Library({
                     {topicName(topic.slug)}
                   </h2>
                   <p className={s.topicMeta}>
-                    {guideCount(inTopic.length)} · {formatMinutes(seconds)}
+                    {ui.guideCount(inTopic.length)} · {ui.formatMinutes(seconds)}
                   </p>
                 </div>
                 <p className={s.topicNote}>{topic.description}</p>
