@@ -7,7 +7,9 @@ export type AcademyTopic =
   | 'tables'
   | 'order-management'
   | 'menu'
+  | 'customers'
   | 'setup'
+  | 'settings'
   | 'kitchen-stock'
   | 'reports'
 

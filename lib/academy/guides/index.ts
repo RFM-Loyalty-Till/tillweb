@@ -5,7 +5,9 @@ import { paymentsGuides } from './payments'
 import { tablesGuides } from './tables'
 import { orderManagementGuides } from './order-management'
 import { menuGuides } from './menu'
+import { customersGuides } from './customers'
 import { setupGuides } from './setup'
+import { settingsGuides } from './settings'
 import { kitchenStockGuides } from './kitchen-stock'
 import { reportsGuides } from './reports'
 
@@ -17,7 +19,9 @@ export const guides: AcademyGuide[] = [
   ...tablesGuides,
   ...orderManagementGuides,
   ...menuGuides,
+  ...customersGuides,
   ...setupGuides,
+  ...settingsGuides,
   ...kitchenStockGuides,
   ...reportsGuides,
 ]

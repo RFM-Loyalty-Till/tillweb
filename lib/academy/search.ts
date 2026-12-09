@@ -47,7 +47,9 @@ export const TOPIC_ORDER: AcademyTopic[] = [
   'tables',
   'order-management',
   'menu',
+  'customers',
   'setup',
+  'settings',
   'kitchen-stock',
   'reports',
 ]

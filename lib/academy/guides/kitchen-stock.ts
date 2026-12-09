@@ -80,7 +80,7 @@ export const kitchenStockGuides: AcademyGuide[] = [
         detail: 'No kitchen printer confirmed those tickets. Check the printer and reprint if needed, then tap Mark all as received.',
       },
     ],
-    related: ['dine-in-order', 'void-an-item', 'mark-item-out-of-stock'],
+    related: ['dine-in-order', 'create-a-kitchen-station', 'mark-item-out-of-stock'],
     order: 1,
     updated: '2026-11-24',
   },
@@ -268,5 +268,232 @@ export const kitchenStockGuides: AcademyGuide[] = [
     related: ['count-and-adjust-stock', 'cash-in-and-out', 'best-selling-items'],
     order: 3,
     updated: '2026-11-24',
+  },
+  {
+    slug: 'create-a-kitchen-station',
+    title: 'Add a kitchen station',
+    summary: 'Create a station for each part of the kitchen, such as the grill, so its tickets get their own tab on the Kitchen Display.',
+    intro: [
+      'A station is one part of your kitchen: the grill, the fryer, desserts. Each station gets its own tab on the Kitchen Display, so the cooks there see only the items they make.',
+      'Give the station a name the cooks will recognise, pick its type and choose a colour. Tickets for the station show in that colour. The display order decides where its tab sits: lower numbers come first.',
+      'A new station is empty. Once it is saved, send items to it by category or one item at a time, and their orders show on its tab.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['kitchen', 'kds', 'stations', 'setup'],
+    video: { src: `${VIDEO_BASE}/create-a-kitchen-station.mp4`, poster: '/academy/posters/create-a-kitchen-station.jpg', seconds: 51.4 },
+    steps: [
+      {
+        title: 'Open Kitchen Settings',
+        detail: 'On the Kitchen Display, tap the gear at the top right.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap Add Station',
+        detail: 'Each station is one part of your kitchen, like the grill.',
+        at: 6.8,
+      },
+      {
+        title: 'Type the station name',
+        detail: 'Cooks see this name on their screen. Here: Grill (Academy).',
+        at: 11,
+      },
+      {
+        title: 'Pick the station type',
+        detail: 'Prep, Grill, Fryer, Salad, Dessert or Expo. Here: Grill.',
+        at: 15.2,
+      },
+      {
+        title: 'Choose a display colour',
+        detail: 'Tickets for this station show in this colour. Here: orange.',
+        at: 19.4,
+      },
+      {
+        title: 'Set the display order',
+        detail: 'Lower numbers show first in the station tabs. Here: 2.',
+        at: 23.6,
+      },
+      {
+        title: 'Tap Create Station',
+        detail: 'The station is saved straight away.',
+        at: 27.8,
+      },
+      {
+        title: 'It is in the station list',
+        detail: 'Grill Station, orange. Use the pencil to edit it later.',
+        at: 32,
+      },
+      {
+        title: 'Tap View Kitchen Display',
+        detail: 'Go back to the kitchen screen.',
+        at: 36.2,
+      },
+      {
+        title: 'It is a tab on the display',
+        detail: 'Tap it to see only the grill items. Next: send items to it.',
+        at: 40.4,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Edit it later',
+        detail: 'Every station in Kitchen Settings has a pencil to change its name, type, colour or order.',
+      },
+    ],
+    related: ['assign-station-by-category', 'assign-station-by-item', 'use-the-kitchen-display'],
+    order: 4,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'assign-station-by-category',
+    title: 'Send a category to a kitchen station',
+    summary: 'Route every item in a category to one kitchen station, so their orders show on that station’s tab.',
+    intro: [
+      'Most kitchens split the work by category: brunch dishes to the grill, salads to the cold section. Set the station on the category once, instead of on each item.',
+      'In the category form, pick the station under Kitchen Stations. Apply to all items in this category sends the items already in it to the station. Saving with Update keeps the station as the default for new items you add to the category.',
+      'New orders for those items then show on the station’s tab on the Kitchen Display.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['kitchen', 'kds', 'stations', 'category', 'catalog'],
+    video: { src: `${VIDEO_BASE}/assign-station-by-category.mp4`, poster: '/academy/posters/assign-station-by-category.jpg', seconds: 47.2 },
+    steps: [
+      {
+        title: 'Open the Categories tab',
+        detail: 'In Catalog, tap Categories in the tab bar.',
+        at: 2.6,
+      },
+      {
+        title: 'Find the category',
+        detail: 'Type its name. Here: Brunch (Academy).',
+        at: 6.8,
+      },
+      {
+        title: 'Tap Edit',
+        detail: 'Edit is on the right of the category row.',
+        at: 11,
+      },
+      {
+        title: 'Pick the kitchen station',
+        detail: 'Under Kitchen Stations, tap the station. Here: Grill (Academy).',
+        at: 15.2,
+      },
+      {
+        title: 'Tap Apply to all items',
+        detail: 'Every item already in the category now goes to this station.',
+        at: 19.4,
+      },
+      {
+        title: 'The items are updated',
+        detail: 'The message says how many items now go to the grill.',
+        at: 23.6,
+      },
+      {
+        title: 'Tap Update to save',
+        detail: 'This keeps the station as the default for new items in the category.',
+        at: 27.8,
+      },
+      {
+        title: 'Open it again to check',
+        detail: 'Tap Edit on Brunch (Academy).',
+        at: 32,
+      },
+      {
+        title: 'Grill (Academy) is selected',
+        detail: 'New orders for these items show on the Grill tab of the Kitchen Display.',
+        at: 36.2,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'One item can be different',
+        detail: 'To send a single item somewhere else, change it in the item form on the Kitchen tab. An item setting wins over its category default.',
+      },
+      {
+        title: 'More than one station',
+        detail: 'Hold Ctrl (Cmd on a Mac) to select more than one station in the list.',
+      },
+    ],
+    related: ['create-a-kitchen-station', 'assign-station-by-item', 'use-the-kitchen-display'],
+    order: 5,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'assign-station-by-item',
+    title: 'Send an item to a kitchen station',
+    summary: 'Route a single menu item to the kitchen station that makes it, from the Kitchen tab of the item form.',
+    intro: [
+      'Sometimes one item is made somewhere other than the rest of its category. Set its station on the item itself, and that setting wins over the category default.',
+      'The station is on the Kitchen tab of the item form. Requires Kitchen must be on: only items that need cooking or making go to a station. You can pick more than one station.',
+      'Save with Update Item. New orders for the item then show on the station’s tab on the Kitchen Display.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['kitchen', 'kds', 'stations', 'items', 'catalog'],
+    video: { src: `${VIDEO_BASE}/assign-station-by-item.mp4`, poster: '/academy/posters/assign-station-by-item.jpg', seconds: 51.4 },
+    steps: [
+      {
+        title: 'Find the item',
+        detail: 'In Catalog, type its name in the search box. Here: Iced Latte.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap Edit on the item',
+        detail: 'Edit is in the Actions column on the right.',
+        at: 6.8,
+      },
+      {
+        title: 'Open the Kitchen tab',
+        detail: 'It is in the list on the left of the form.',
+        at: 11,
+      },
+      {
+        title: 'Keep Requires Kitchen on',
+        detail: 'Only items that need cooking or making go to a station.',
+        at: 15.2,
+      },
+      {
+        title: 'Pick the kitchen station',
+        detail: 'Under Assigned Kitchen Stations, tap one. Here: Grill (Academy).',
+        at: 19.4,
+      },
+      {
+        title: 'More than one station?',
+        detail: 'Hold Ctrl (Cmd on Mac) and tap each station you need.',
+        at: 23.6,
+      },
+      {
+        title: 'Tap Update Item to save',
+        detail: 'The button is at the bottom right of the form.',
+        at: 27.8,
+      },
+      {
+        title: 'Open the item again to check',
+        detail: 'Tap Edit on Iced Latte.',
+        at: 32,
+      },
+      {
+        title: 'Tap the Kitchen tab',
+        detail: 'The saved station is shown here.',
+        at: 36.2,
+      },
+      {
+        title: 'Grill (Academy) is selected',
+        detail: 'Iced Latte orders now show on the Grill tab of the Kitchen Display.',
+        at: 40.4,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Many items at once?',
+        detail: 'To send a whole category to one station, set it on the category instead. See Send a category to a kitchen station.',
+      },
+    ],
+    related: ['assign-station-by-category', 'create-a-kitchen-station', 'use-the-kitchen-display'],
+    order: 6,
+    updated: '2026-12-08',
   },
 ]

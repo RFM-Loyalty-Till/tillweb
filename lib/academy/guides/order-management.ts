@@ -79,7 +79,7 @@ export const orderManagementGuides: AcademyGuide[] = [
         detail: 'A voided item stays on the order marked Voided, so you can see what was taken off and why the total changed.',
       },
     ],
-    related: ['refund-an-order', 'void-an-item', 'view-sales-report'],
+    related: ['refund-an-order', 'reprint-a-receipt', 'void-an-item'],
     order: 1,
     updated: '2026-11-24',
   },
@@ -388,5 +388,71 @@ export const orderManagementGuides: AcademyGuide[] = [
     related: ['refund-an-order', 'find-an-order', 'voids-and-refunds-report'],
     order: 5,
     updated: '2026-11-24',
+  },
+  {
+    slug: 'reprint-a-receipt',
+    title: 'Reprint a receipt',
+    summary: 'Find a closed order in Orders and print its receipt again, marked REPRINT, for a guest who needs a copy.',
+    intro: [
+      'Guests come back for a receipt: for their expenses, or because the first one was left on the table. You can print a copy of any closed order from the Orders page.',
+      'In Order History, show Completed orders for the right day, then search for the order number. If the guest does not have it, look by time and total. Check the row before you tap Reprint, so the copy matches what they paid.',
+      'The copy is marked REPRINT, so everyone can tell it is a copy. On a till with a printer it prints. Otherwise the print window opens and you pick the printer there.',
+    ],
+    topic: 'order-management',
+    roles: ['cashier', 'manager'],
+    level: 'everyday',
+    tags: ['reprint', 'receipt', 'printing', 'history', 'orders'],
+    video: { src: `${VIDEO_BASE}/reprint-a-receipt.mp4`, poster: '/academy/posters/reprint-a-receipt.jpg', seconds: 34.6 },
+    steps: [
+      {
+        title: 'Open the Orders page',
+        detail: 'Tap Orders in the menu on the left.',
+        at: 2.6,
+      },
+      {
+        title: 'Show closed orders',
+        detail: 'In Order History, set the status to Completed.',
+        at: 6.8,
+      },
+      {
+        title: 'Pick the day',
+        detail: 'Choose Today, Yesterday or a date range.',
+        at: 11,
+      },
+      {
+        title: 'Search for the order',
+        detail: 'Type the order number, or look by time and total.',
+        at: 15.2,
+      },
+      {
+        title: 'Check it is the right order',
+        detail: 'Order number, time, payment and total are on the row.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Reprint',
+        detail: 'It is in the Actions column at the end of the row.',
+        at: 23.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Kitchen tickets are separate',
+        detail: 'The yellow banner at the top of the Orders page lists kitchen tickets that may not have printed. Its Reprint buttons are for kitchen tickets, not receipts.',
+      },
+      {
+        title: 'Not on the order details page',
+        detail: 'The order’s details page has a Kitchen Slip button but no receipt reprint. Use Reprint in the Actions column of Order History.',
+      },
+    ],
+    troubleshooting: [
+      {
+        title: 'A print window opens instead',
+        detail: 'When no printer is connected, Till opens a print window and asks you to select your thermal printer from the list. Pick it there.',
+      },
+    ],
+    related: ['find-an-order', 'print-the-bill', 'refund-an-order'],
+    order: 6,
+    updated: '2026-12-08',
   },
 ]

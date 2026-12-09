@@ -576,4 +576,84 @@ export const ordersGuides: AcademyGuide[] = [
     order: 7,
     updated: '2026-11-24',
   },
+  {
+    slug: 'change-order-type',
+    title: 'Change the order type',
+    summary: 'Turn an open Dine In order into Takeaway, and choose whether to keep its prices or use the takeaway prices.',
+    intro: [
+      'Guests change their plans. A table that ordered to eat in decides to take the food away. Change the type of the open order instead of voiding it and ringing it up again, so the items and the order number stay as they are.',
+      'You change the type from the pills above the cart while the order is open. Before you confirm, Till shows what the change means: the table will be released, and takeaway can have different prices from dine-in.',
+      'Choose Keep current prices to leave the bill as it is, or Apply new prices to charge the takeaway menu prices. The reason is optional, but it is saved on the order, so anyone who opens it later knows why it changed.',
+    ],
+    topic: 'orders',
+    roles: ['cashier', 'waiter'],
+    level: 'everyday',
+    tags: ['order-type', 'dine-in', 'takeaway', 'tables', 'price'],
+    video: { src: `${VIDEO_BASE}/change-order-type.mp4`, poster: '/academy/posters/change-order-type.jpg', seconds: 51.4 },
+    steps: [
+      {
+        title: 'Open the order',
+        detail: 'Tap the table. Table 04 has a Dine In order.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap the new order type',
+        detail: 'The pills above the cart show the type. Tap Takeaway.',
+        at: 6.8,
+      },
+      {
+        title: 'Check the new type',
+        detail: 'Dine In is marked CURRENT. Takeaway is selected.',
+        at: 11,
+      },
+      {
+        title: 'See how the bill would change',
+        detail: 'Takeaway can have different prices. The window also warns that the table will be released.',
+        at: 15.2,
+      },
+      {
+        title: 'Add a reason',
+        detail: 'Optional. It is saved on the order.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Keep current prices',
+        detail: 'Or Apply new prices to use the takeaway menu prices.',
+        at: 23.6,
+      },
+      {
+        title: 'Order type changed',
+        detail: 'Tap Tables to check the floor plan.',
+        at: 27.8,
+      },
+      {
+        title: 'The table is free again',
+        detail: 'Table 04 is no longer taken by this order.',
+        at: 32,
+      },
+      {
+        title: 'Find the order in Orders',
+        detail: 'Tap Orders in the top bar to see open orders.',
+        at: 36.2,
+      },
+      {
+        title: 'Tap the order',
+        detail: 'It no longer shows a table.',
+        at: 40.4,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'The table is freed',
+        detail: 'Once a Dine In order becomes Takeaway, its table shows as free on the floor plan and the order no longer shows a table. You find it with the open orders in Orders.',
+      },
+      {
+        title: 'See the price change first',
+        detail: 'Before you confirm, the window lists each item at its takeaway price and the estimated change to the bill, so you can tell the guest before you choose.',
+      },
+    ],
+    related: ['dine-in-order', 'takeaway-order', 'move-a-table'],
+    order: 8,
+    updated: '2026-12-08',
+  },
 ]

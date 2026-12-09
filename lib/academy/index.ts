@@ -25,10 +25,12 @@ export function getGuide(slug: string): AcademyGuide | undefined {
   return guides.find((guide) => guide.slug === slug)
 }
 
-/** The topics in library order, named in the given language. */
+/** The topics that have guides, in library order, named in the given language. */
 export function getTopics(locale: AcademyLocale = 'en'): AcademyTopicInfo[] {
-  if (locale === 'en') return topics
-  return topics.map((topic) => ({ ...topic, ...topicsAr[topic.slug] }))
+  // A topic is listed once its first guide is published, so a planned topic stays hidden until then.
+  const listed = topics.filter((topic) => guides.some((guide) => guide.topic === topic.slug))
+  if (locale === 'en') return listed
+  return listed.map((topic) => ({ ...topic, ...topicsAr[topic.slug] }))
 }
 
 export function getTopic(slug: AcademyTopic, locale: AcademyLocale = 'en'): AcademyTopicInfo {

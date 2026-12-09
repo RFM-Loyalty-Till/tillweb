@@ -75,7 +75,7 @@ export const setupGuides: AcademyGuide[] = [
         detail: 'Select every branch they work in under Assigned Branches. Hold Ctrl or Cmd to select more than one.',
       },
     ],
-    related: ['set-role-permissions', 'switch-user-and-clock-in', 'open-shift'],
+    related: ['set-role-permissions', 'switch-user-and-clock-in', 'deactivate-a-user'],
     order: 1,
     updated: '2026-11-24',
   },
@@ -394,5 +394,117 @@ export const setupGuides: AcademyGuide[] = [
     related: ['add-tables-and-floors', 'arrange-the-floor-plan', 'dine-in-order'],
     order: 5,
     updated: '2026-11-24',
+  },
+  {
+    slug: 'change-a-user-password',
+    title: 'Change a staff PIN',
+    summary: 'Give a staff member a new 4-digit POS PIN from Users in the back office. The old PIN stops working straight away.',
+    intro: [
+      'Change a staff member’s PIN when they forget it, or when someone else may know it. The PIN is what they type to sign in to the POS.',
+      'You do it in the back office, from Users: open the person with Edit and type a new 4-digit PIN, numbers only. Leave the PIN box blank and the current PIN stays as it is.',
+      'The new PIN works on the POS as soon as you save, and the old one no longer works. Tell the person their new PIN, and give each person their own.',
+    ],
+    topic: 'setup',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['staff', 'pin', 'users', 'security'],
+    video: { src: `${VIDEO_BASE}/change-a-user-password.mp4`, poster: '/academy/posters/change-a-user-password.jpg', seconds: 34.6 },
+    steps: [
+      {
+        title: 'Open Users',
+        detail: 'In the back office, Users lists everyone who can sign in to the POS.',
+        at: 2.6,
+      },
+      {
+        title: 'Find the staff member',
+        detail: 'Type their name in the search box.',
+        at: 6.8,
+      },
+      {
+        title: 'Tap Edit on their row',
+        detail: 'It opens their details: name, email, PIN, role and branch.',
+        at: 11,
+      },
+      {
+        title: 'Find the PIN box',
+        detail: 'Leave it blank to keep the current PIN.',
+        at: 15.2,
+      },
+      {
+        title: 'Type the new 4-digit PIN',
+        detail: 'Numbers only. Give each person their own PIN.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Update User to save',
+        detail: 'The new PIN works on the POS straight away.',
+        at: 23.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'The rest stays as it was',
+        detail: 'Edit User also shows the name, email, role and branch. Change only the PIN, and the rest stays as it was.',
+      },
+    ],
+    related: ['add-a-staff-member', 'deactivate-a-user', 'switch-user-and-clock-in'],
+    order: 6,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'deactivate-a-user',
+    title: 'Deactivate a staff member',
+    summary: 'Stop someone signing in to the POS when they leave, while keeping their orders and shifts. You can activate them again.',
+    intro: [
+      'When someone leaves, deactivate their user. They can no longer sign in to the POS, but their orders and shifts stay in Till.',
+      'Use Deactivate, not Delete. Delete is permanent. Deactivate can be undone: Activate lets the person sign in again with the same PIN.',
+      'The Users list shows each person’s status. A green dot and Active means they can sign in. A grey dot and Inactive means they cannot.',
+    ],
+    topic: 'setup',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['staff', 'users', 'security', 'login'],
+    video: { src: `${VIDEO_BASE}/deactivate-a-user.mp4`, poster: '/academy/posters/deactivate-a-user.jpg', seconds: 34.6 },
+    steps: [
+      {
+        title: 'Open Users',
+        detail: 'In the back office, Users lists everyone who can sign in to the POS.',
+        at: 2.6,
+      },
+      {
+        title: 'Find the staff member',
+        detail: 'Type their name in the search box.',
+        at: 6.8,
+      },
+      {
+        title: 'Check their status',
+        detail: 'A green dot and Active means they can sign in.',
+        at: 11,
+      },
+      {
+        title: 'Tap Deactivate',
+        detail: 'The red button on their row. Their orders and shifts are kept.',
+        at: 15.2,
+      },
+      {
+        title: 'Now they show as Inactive',
+        detail: 'A grey dot. They can no longer sign in to the POS.',
+        at: 19.4,
+      },
+      {
+        title: 'To undo, tap Activate',
+        detail: 'The green button lets them sign in again with the same PIN.',
+        at: 23.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'They stay in the list',
+        detail: 'A deactivated user still shows in Users, marked Inactive, with Activate on their row.',
+      },
+    ],
+    related: ['add-a-staff-member', 'change-a-user-password', 'set-role-permissions'],
+    order: 7,
+    updated: '2026-12-08',
   },
 ]

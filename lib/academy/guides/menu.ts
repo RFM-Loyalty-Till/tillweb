@@ -633,4 +633,150 @@ export const menuGuides: AcademyGuide[] = [
     order: 8,
     updated: '2026-11-24',
   },
+  {
+    slug: 'import-catalog-items',
+    title: 'Import menu items',
+    summary: 'Add many menu items at once: fill in Till’s CSV template, check it for errors, then import it into the Catalog.',
+    intro: [
+      'Typing a large menu in one item at a time takes hours. Bulk Import adds many items at once from a CSV file, for example when you first set up Till or add a new section to the menu.',
+      'Start from Till’s own template, so the columns are right. Fill one row per item, with its name, price, category and tax code. Till reads the file and checks every row before anything is imported.',
+      'Errors and Warnings list any row that needs fixing. When there are none, import the file and keep the page open until it finishes. The results show how many items were added and whether any failed.',
+    ],
+    topic: 'menu',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['catalog', 'menu', 'items', 'import', 'csv'],
+    video: { src: `${VIDEO_BASE}/import-catalog-items.mp4`, poster: '/academy/posters/import-catalog-items.jpg', seconds: 59.8 },
+    steps: [
+      {
+        title: 'Tap Bulk Import',
+        detail: 'In Catalog, it is at the top right next to Export CSV.',
+        at: 2.6,
+      },
+      {
+        title: 'Download the template',
+        detail: 'Tap Download Template to get the CSV file with the right columns.',
+        at: 6.8,
+      },
+      {
+        title: 'Fill one row per item',
+        detail: 'Name, price, category and tax code. Here: 4 items in Brunch (Academy).',
+        at: 11,
+      },
+      {
+        title: 'Tap Browse Files',
+        detail: 'Pick your filled CSV file, or drag it onto the box.',
+        at: 15.2,
+      },
+      {
+        title: 'Check the preview',
+        detail: 'It counts the items in your file. Here: 4 items.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Validate & Continue',
+        detail: 'Till checks every row for errors before importing.',
+        at: 23.6,
+      },
+      {
+        title: 'No errors? You are ready',
+        detail: 'Errors and Warnings tabs list any row that needs fixing.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Proceed with Import',
+        detail: 'Keep this page open until the import finishes.',
+        at: 32,
+      },
+      {
+        title: 'The import is done',
+        detail: 'It shows how many items were added and if any failed.',
+        at: 36.2,
+      },
+      {
+        title: 'Tap View Imported Items',
+        detail: 'It opens the Catalog.',
+        at: 40.4,
+      },
+      {
+        title: 'Find the new items',
+        detail: 'Search for the category name. Here: Brunch (Academy).',
+        at: 44.6,
+      },
+      {
+        title: 'Your items are in the Catalog',
+        detail: 'All four are in Brunch (Academy), ready to sell on the POS.',
+        at: 48.8,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Imported items are ordinary items',
+        detail: 'Once imported, you can edit any of them later, like items you add by hand.',
+      },
+      {
+        title: 'Find them by category',
+        detail: 'Search the Catalog for the category name to see everything you just imported together.',
+      },
+    ],
+    related: ['export-the-menu', 'add-a-menu-item', 'create-a-category'],
+    order: 9,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'export-the-menu',
+    title: 'Export the menu',
+    summary: 'Save the menu items in your Catalog to a CSV file, with price, category and tax, for a backup or a price list.',
+    intro: [
+      'An export gives you your menu as a CSV file you can open in Excel. Use it as a backup, to print a price list, or to make changes in a spreadsheet and import them again.',
+      'Export saves the items shown in the list, so set the filters first. Menu Items with Active Items Only gives you what is on sale today. All Items also includes items you switched off.',
+      'Nothing in Till changes when you export. The file downloads, and a message tells you how many items went into it.',
+    ],
+    topic: 'menu',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['catalog', 'menu', 'export', 'csv', 'price'],
+    video: { src: `${VIDEO_BASE}/export-the-menu.mp4`, poster: '/academy/posters/export-the-menu.jpg', seconds: 34.6 },
+    steps: [
+      {
+        title: 'Open Catalog',
+        detail: 'Tap Catalog in the left menu. The Items tab lists your menu.',
+        at: 2.6,
+      },
+      {
+        title: 'Choose what to export',
+        detail: 'Export saves the items shown in the list. Pick Menu Items here.',
+        at: 6.8,
+      },
+      {
+        title: 'Keep Active Items Only',
+        detail: 'Or pick All Items to include items you switched off.',
+        at: 11,
+      },
+      {
+        title: 'Check the list',
+        detail: 'Every item listed here goes into the file, with price, category and tax.',
+        at: 15.2,
+      },
+      {
+        title: 'Tap Export CSV',
+        detail: 'It is at the top right of the Catalog page.',
+        at: 19.4,
+      },
+      {
+        title: 'The file is downloaded',
+        detail: 'The message says how many items went into the file.',
+        at: 23.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Check the count',
+        detail: 'The number next to the filters, for example 116 of 626, is how many items will go into the file.',
+      },
+    ],
+    related: ['import-catalog-items', 'edit-item-price', 'add-a-menu-item'],
+    order: 10,
+    updated: '2026-12-08',
+  },
 ]

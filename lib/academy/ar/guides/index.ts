@@ -5,7 +5,9 @@ import { paymentsAr } from './payments'
 import { tablesAr } from './tables'
 import { orderManagementAr } from './order-management'
 import { menuAr } from './menu'
+import { customersAr } from './customers'
 import { setupAr } from './setup'
+import { settingsAr } from './settings'
 import { kitchenStockAr } from './kitchen-stock'
 import { reportsAr } from './reports'
 
@@ -17,7 +19,9 @@ export const guidesAr: GuideTranslations = {
   ...tablesAr,
   ...orderManagementAr,
   ...menuAr,
+  ...customersAr,
   ...setupAr,
+  ...settingsAr,
   ...kitchenStockAr,
   ...reportsAr,
 }

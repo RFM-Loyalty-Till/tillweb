@@ -583,4 +583,75 @@ export const paymentsGuides: AcademyGuide[] = [
     order: 7,
     updated: '2026-11-24',
   },
+  {
+    slug: 'amend-payment',
+    title: 'Amend a payment',
+    summary: 'Correct how a paid order was paid, for example Cash to Card, without changing the total. Managers and owners only.',
+    intro: [
+      'Mistakes happen at the till: the cashier taps Cash, but the guest paid by card. Left alone, your sales reports count the order under the wrong payment type.',
+      'Amend Payment fixes the record. It is on the order’s details page in Orders, not on the POS, and only managers and owners can use it. You change the payment type and, for a card, the card type. The amount is locked, so the order total does not change.',
+      'A reason is required and is saved with the change, so anyone who checks the order later can see what was corrected and why.',
+    ],
+    topic: 'payments',
+    roles: ['manager', 'owner'],
+    level: 'advanced',
+    tags: ['payment', 'mistakes', 'card', 'cash', 'history'],
+    video: { src: `${VIDEO_BASE}/amend-payment.mp4`, poster: '/academy/posters/amend-payment.jpg', seconds: 47.2 },
+    steps: [
+      {
+        title: 'Find the paid order',
+        detail: 'On the Orders page, type the order number in the search.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap the order number',
+        detail: 'This opens the order details.',
+        at: 6.8,
+      },
+      {
+        title: 'Check the payment',
+        detail: 'It was saved as Cash, but the guest really paid by card.',
+        at: 11,
+      },
+      {
+        title: 'Tap Amend Payment',
+        detail: 'Managers and owners only. The total stays the same.',
+        at: 15.2,
+      },
+      {
+        title: 'Change the payment type',
+        detail: 'Pick Card instead of Cash.',
+        at: 19.4,
+      },
+      {
+        title: 'Pick the card type',
+        detail: 'Choose the card the guest used, for example Visa.',
+        at: 23.6,
+      },
+      {
+        title: 'Type the reason',
+        detail: 'Required. It is saved with the change.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Apply Amendment',
+        detail: 'The payment is corrected straight away.',
+        at: 32,
+      },
+      {
+        title: 'The payment now shows Card',
+        detail: 'The order total did not change.',
+        at: 36.2,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Need a different amount?',
+        detail: 'Amend Payment only changes how the order was paid. To give money back, use Full Refund or Partial Refund on the same page.',
+      },
+    ],
+    related: ['find-an-order', 'refund-an-order', 'view-sales-report'],
+    order: 8,
+    updated: '2026-12-08',
+  },
 ]

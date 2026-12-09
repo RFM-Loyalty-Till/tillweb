@@ -210,7 +210,7 @@ export const tablesGuides: AcademyGuide[] = [
         detail: 'The order has items that are not sent yet. Tap Update Order to send them, or remove them, then open More again.',
       },
     ],
-    related: ['add-items-to-open-table', 'arrange-the-floor-plan', 'dine-in-order'],
+    related: ['add-items-to-open-table', 'transfer-items-between-tables', 'dine-in-order'],
     order: 3,
     updated: '2026-11-24',
   },
@@ -293,5 +293,175 @@ export const tablesGuides: AcademyGuide[] = [
     related: ['takeaway-order', 'search-and-favorites', 'find-an-order'],
     order: 4,
     updated: '2026-11-24',
+  },
+  {
+    slug: 'transfer-items-between-tables',
+    title: 'Move items to another table',
+    summary: 'Move only some items from a table’s order to another table, and leave the rest behind on the first bill.',
+    intro: [
+      'Sometimes only part of a table moves. Two guests go to join friends at another table, or a drink was rung up on the wrong table. Move just those items, and each table keeps its own bill.',
+      'You do this from Transfer Table under More, with Specific Items. Tick the items that move, then pick the table they go to. A free table gets a new bill for them. A table that already has an order adds them to its bill.',
+      'Check the ticks before you tap Transfer. The items move straight away, and the button shows how many items are about to move.',
+    ],
+    topic: 'tables',
+    roles: ['waiter', 'cashier'],
+    level: 'everyday',
+    tags: ['transfer', 'move', 'tables', 'dine-in', 'bill', 'split'],
+    video: { src: `${VIDEO_BASE}/transfer-items-between-tables.mp4`, poster: '/academy/posters/transfer-items-between-tables.jpg', seconds: 59.8 },
+    steps: [
+      {
+        title: 'Open the table',
+        detail: 'Tap table 04. It has three items on its order.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap More',
+        detail: 'More is in the top bar.',
+        at: 6.8,
+      },
+      {
+        title: 'Tap Transfer Table',
+        detail: 'It moves a whole order or only some items.',
+        at: 11,
+      },
+      {
+        title: 'Tap Specific Items',
+        detail: 'Choose this to pick which items move.',
+        at: 15.2,
+      },
+      {
+        title: 'Tick the items to move',
+        detail: 'Tap Chocolate Mousse.',
+        at: 19.4,
+      },
+      {
+        title: 'Tick another item',
+        detail: 'Tap Latte. Banoffee Pie stays on table 04.',
+        at: 23.6,
+      },
+      {
+        title: 'Pick the table they move to',
+        detail: 'A free table gets a new bill. A busy one adds to its bill.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Transfer 2 Item(s)',
+        detail: 'The items move straight away.',
+        at: 32,
+      },
+      {
+        title: 'Open the new table',
+        detail: 'Table 08 is red now. Tap it.',
+        at: 36.2,
+      },
+      {
+        title: 'The moved items are here',
+        detail: 'Chocolate Mousse and Latte are on table 08.',
+        at: 40.4,
+      },
+      {
+        title: 'Back to the floor plan',
+        detail: 'Tap Tables in the top bar.',
+        at: 44.6,
+      },
+      {
+        title: 'Open the first table',
+        detail: 'Tap table 04.',
+        at: 48.8,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Moving the whole table',
+        detail: 'To move every item and the whole bill, choose Entire Order instead of Specific Items. See Move guests to another table.',
+      },
+      {
+        title: 'The new bill is marked',
+        detail: 'When the items open a new bill, its order note reads Split from order via item transfer, so staff can see where it came from.',
+      },
+    ],
+    related: ['move-a-table', 'split-bill-by-items', 'add-items-to-open-table'],
+    order: 5,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'add-to-waitlist',
+    title: 'Use the waiting list',
+    summary: 'Add walk-in guests to the waiting list when no table is ready, then seat them at the table Till suggests.',
+    intro: [
+      'On a busy night, guests arrive before a table is free. Put them on the waiting list instead of keeping names on paper, so everyone on the floor can see who is waiting, for how long, and how many tables are free.',
+      'Each party needs a name, which is what you call out when the table is ready. A phone number is optional and lets you call the guests back. Set the party size and the wait you told them.',
+      'When a table frees up, tap Seat at on the party. Till suggests the best free table for the party size, opens that table for their order and takes the party off the list.',
+    ],
+    topic: 'tables',
+    roles: ['waiter', 'manager'],
+    level: 'everyday',
+    tags: ['waitlist', 'guests', 'seating', 'tables', 'queue', 'dine-in'],
+    video: { src: `${VIDEO_BASE}/add-to-waitlist.mp4`, poster: '/academy/posters/add-to-waitlist.jpg', seconds: 51.4 },
+    steps: [
+      {
+        title: 'Open the floor plan',
+        detail: 'Tap Tables in the top bar.',
+        at: 2.6,
+      },
+      {
+        title: 'The waiting list is on the right',
+        detail: 'It shows who is waiting and how many tables are free.',
+        at: 6.8,
+      },
+      {
+        title: 'Tap Add party',
+        detail: 'Use it when guests arrive and no table is ready.',
+        at: 11,
+      },
+      {
+        title: 'Type the guest name',
+        detail: 'The name you will call out when the table is ready.',
+        at: 15.2,
+      },
+      {
+        title: 'Add a phone number',
+        detail: 'Optional. Use it to call the guest back.',
+        at: 19.4,
+      },
+      {
+        title: 'Set the party size',
+        detail: 'Tap + or − until it shows the number of guests.',
+        at: 23.6,
+      },
+      {
+        title: 'Pick the quoted wait',
+        detail: 'Tap the time you told the guest, for example 20m.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Add to waitlist',
+        detail: 'The party joins the list.',
+        at: 32,
+      },
+      {
+        title: 'The party is on the list',
+        detail: 'Name, party size and how long they have waited.',
+        at: 36.2,
+      },
+      {
+        title: 'Tap Seat at when a table is free',
+        detail: 'Till suggests the best free table for the party size.',
+        at: 40.4,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'The list shows the wait',
+        detail: 'Each party shows its size, and how long it has waited next to the wait you quoted, for example 0m / 20m.',
+      },
+      {
+        title: 'Seated, but not ordering yet',
+        detail: 'Once seated, the table is held as Seated, no order until the order is taken. If the guests leave, tap Release in the waiting list panel, then Confirm, to free the table.',
+      },
+    ],
+    related: ['dine-in-order', 'move-a-table', 'add-tables-and-floors'],
+    order: 6,
+    updated: '2026-12-08',
   },
 ]
