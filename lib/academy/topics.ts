@@ -4,7 +4,7 @@ export const topics: AcademyTopicInfo[] = [
   {
     slug: 'getting-started',
     name: 'Shifts, cash and the day',
-    description: 'Open and close your shift, hand the till to the next person, record cash in and out of the drawer, and open and close the day.',
+    description: 'Open and close your shift, hand the till to the next person, record cash in and out of the drawer, open and close the day, and fix the opening float.',
   },
   {
     slug: 'orders',
@@ -24,17 +24,17 @@ export const topics: AcademyTopicInfo[] = [
   {
     slug: 'order-management',
     name: 'Find and fix orders',
-    description: 'Look up past orders, reprint receipts, void items or whole orders the kitchen already has, and refund paid orders in full or in part.',
+    description: 'Look up past orders, save your filters, export orders to Excel, reprint receipts, void items or whole orders the kitchen already has, and refund paid orders in full or in part.',
   },
   {
     slug: 'menu',
     name: 'Build your menu',
-    description: 'Add items and categories, change prices, set up options, sizes and photos, mark items sold out, create discounts, and import and export your menu.',
+    description: 'Add items and categories, change prices, set up options, sizes and photos, mark items sold out, create discounts, import and export your menu, and give each order source its own menu and prices.',
   },
   {
     slug: 'customers',
     name: 'Customers',
-    description: 'Add customers, bring in a customer list from a file and export your customers.',
+    description: 'Add customers one at a time, import a list from Excel and export your customer list.',
   },
   {
     slug: 'setup',
@@ -44,16 +44,16 @@ export const topics: AcademyTopicInfo[] = [
   {
     slug: 'settings',
     name: 'Company and device settings',
-    description: 'Choose which delivery platforms show on the POS and what each one takes in commission, set the language and light or dark screens on each device, and switch off a device you no longer use.',
+    description: 'Update your company details and business day cut-off, choose which delivery platforms show on the POS and what each takes in commission, set up terminals and printers, set the language and light or dark screens, and switch off a device you no longer use.',
   },
   {
     slug: 'kitchen-stock',
     name: 'Kitchen and stock',
-    description: 'Set up kitchen stations and send items to them, work tickets on the Kitchen Display, count your stock and record deliveries from suppliers.',
+    description: 'Set up kitchen stations and send items to them, work tickets on the Kitchen Display, add recipes and sub-recipes, count your stock, add suppliers, request stock and record deliveries, by hand or from an invoice photo.',
   },
   {
     slug: 'reports',
     name: 'Read your reports',
-    description: 'Check the day’s sales, find your best sellers, review voids and refunds, and read the Z report before you close.',
+    description: 'Follow the day on the Dashboard, check the day’s sales, find your best sellers, review voids and refunds, read the Z report before you close and get reports by email.',
   },
 ]

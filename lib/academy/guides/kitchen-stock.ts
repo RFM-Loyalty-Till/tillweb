@@ -496,4 +496,404 @@ export const kitchenStockGuides: AcademyGuide[] = [
     order: 6,
     updated: '2026-12-08',
   },
+  {
+    slug: 'add-a-supplier',
+    title: 'Add a supplier',
+    summary: 'Save who you buy stock from, with contact, email, phone, payment terms and address, ready for your purchases.',
+    intro: [
+      'Save each supplier once, and they are ready to choose when you record a purchase. Everyone on the team can see who to call and how you pay them.',
+      'Only the name is required. The contact person, email and phone help when you order: purchase orders can be emailed to the supplier’s address. Payment terms say when you pay. Net 30 means within 30 days of the invoice.',
+      'After you tap Save Supplier, the supplier is in your list, with the contact, payment terms and what you owe them.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['manager', 'owner'],
+    level: 'advanced',
+    tags: ['suppliers', 'purchases', 'stock'],
+    video: { src: `${VIDEO_BASE}/add-a-supplier.mp4`, poster: '/academy/posters/add-a-supplier.jpg', seconds: 51.4 },
+    steps: [
+      {
+        title: 'Open Suppliers, tap Add Supplier',
+        detail: 'Suppliers is in the left menu, under Purchases.',
+        at: 2.6,
+      },
+      {
+        title: 'Type the supplier name',
+        detail: 'Only the name is required. The rest helps when you order and pay.',
+        at: 6.8,
+      },
+      {
+        title: 'Add the contact person',
+        detail: 'The person you speak to when you place an order.',
+        at: 11,
+      },
+      {
+        title: 'Add the email',
+        detail: 'Purchase orders can be emailed to this address.',
+        at: 15.2,
+      },
+      {
+        title: 'Add the phone number',
+        detail: 'So anyone on the team can call the supplier.',
+        at: 19.4,
+      },
+      {
+        title: 'Choose the Payment Terms',
+        detail: 'Net 30 means you pay within 30 days of the invoice.',
+        at: 23.6,
+      },
+      {
+        title: 'Add the address',
+        detail: 'Tax ID and Notes are optional too.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Save Supplier',
+        detail: 'The supplier is added to your list.',
+        at: 32,
+      },
+      {
+        title: 'Search for the supplier',
+        detail: 'Type part of the name in the search box.',
+        at: 36.2,
+      },
+      {
+        title: 'The supplier is in your list',
+        detail: 'With the contact, payment terms and what you owe them.',
+        at: 40.4,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Optional details',
+        detail: 'Tax ID and Notes are optional. Add them when you have them.',
+      },
+    ],
+    related: ['record-a-purchase', 'ai-upload-purchase', 'create-a-requisition'],
+    order: 7,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'create-a-requisition',
+    title: 'Create a requisition',
+    summary: 'Ask for the stock a department such as the kitchen needs, and send the request to a manager for approval.',
+    intro: [
+      'A requisition is a request for stock from a department, like the kitchen. Instead of a note or a message, the request is recorded in Till, and a manager approves it.',
+      'Say which department is asking, add a note, a Required By date or Urgent if it helps, then add each item with the quantity you need. Change the unit next to the quantity if needed.',
+      'Submit for Approval sends it to a manager. Save as Draft keeps it to finish later. An approved requisition can be turned into a purchase order.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['kitchen', 'manager'],
+    level: 'advanced',
+    tags: ['stock', 'requisition', 'purchases', 'kitchen'],
+    video: { src: `${VIDEO_BASE}/create-a-requisition.mp4`, poster: '/academy/posters/create-a-requisition.jpg', seconds: 55.6 },
+    steps: [
+      {
+        title: 'Open Requisitions, tap New Requisition',
+        detail: 'A requisition is a request for stock from a department, like the Kitchen.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap Department',
+        detail: 'Say which department is asking for the stock.',
+        at: 6.8,
+      },
+      {
+        title: 'Pick or type the department',
+        detail: 'Tap one from the list, or type a name such as Kitchen and tap Use.',
+        at: 11,
+      },
+      {
+        title: 'Add a note if it helps',
+        detail: 'You can also set a Required By date, or mark it Urgent.',
+        at: 15.2,
+      },
+      {
+        title: 'Find the first item',
+        detail: 'Type part of its name under Select Items.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap the item to add it',
+        detail: 'It moves to Items Requested on the right.',
+        at: 23.6,
+      },
+      {
+        title: 'Enter the quantity you need',
+        detail: 'Here 10 cartons of Fresh Milk. Change the unit next to it if needed.',
+        at: 27.8,
+      },
+      {
+        title: 'Add the next item the same way',
+        detail: 'Search for it, then tap it in the list.',
+        at: 32,
+      },
+      {
+        title: 'Enter its quantity',
+        detail: 'Here 60 eggs.',
+        at: 36.2,
+      },
+      {
+        title: 'Tap Submit for Approval to send it',
+        detail: 'It goes to a manager. Save as Draft keeps it to finish later.',
+        at: 40.4,
+      },
+      {
+        title: 'Follow it in the Requisitions list',
+        detail: 'Every requisition shows its status: Draft, Submitted, Approved, Converted.',
+        at: 44.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Follow its status',
+        detail: 'The Requisitions list shows each one as Draft, Submitted, Approved, Rejected or Converted.',
+      },
+    ],
+    related: ['record-a-purchase', 'count-and-adjust-stock', 'add-a-supplier'],
+    order: 8,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'ai-upload-purchase',
+    title: 'Upload a supplier invoice with AI',
+    summary: 'Take a photo or PDF of a supplier invoice and let Till read the supplier, items, quantities and prices for you.',
+    intro: [
+      'Typing a supplier invoice line by line takes time and invites mistakes. AI Upload reads a photo or PDF of the invoice: the supplier, the items, the quantities and the prices.',
+      'Check what it read before you save. The supplier is matched to your supplier list and each line to your catalog. Warnings point out anything unusual, such as a price lower than last time, and you can fix a number that was misread. Totals match means the lines add up to the invoice total.',
+      'Tap Confirm & Continue, add the payment type and terms if you know them, then tap Create Purchase Invoice. The purchase is saved as a draft. Process the draft in Purchases to add the stock.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['manager', 'owner'],
+    level: 'advanced',
+    tags: ['purchases', 'invoice', 'stock', 'suppliers', 'ai'],
+    video: { src: `${VIDEO_BASE}/ai-upload-purchase.mp4`, poster: '/academy/posters/ai-upload-purchase.jpg', seconds: 51.4 },
+    steps: [
+      {
+        title: 'Open Purchases, tap AI Upload',
+        detail: 'The app reads a supplier invoice for you, so you do not type it in.',
+        at: 2.6,
+      },
+      {
+        title: 'Add the invoice',
+        detail: 'Tap the box and pick a photo or PDF. On a phone, tap Take Photo.',
+        at: 6.8,
+      },
+      {
+        title: 'Tap Extract Invoice',
+        detail: 'The app reads the supplier, items, quantities and prices.',
+        at: 11,
+      },
+      {
+        title: 'Check the supplier',
+        detail: 'It was read from the invoice and matched to your supplier list.',
+        at: 15.2,
+      },
+      {
+        title: 'Check each line',
+        detail: 'Each item is matched to your catalog, with quantity, unit and price.',
+        at: 19.4,
+      },
+      {
+        title: 'Read any warning',
+        detail: 'Here the price is lower than last time. Fix a number if it was misread.',
+        at: 23.6,
+      },
+      {
+        title: 'Compare the totals',
+        detail: 'Totals match means the lines add up to the total on the invoice.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Confirm & Continue',
+        detail: 'It is at the bottom, once every line is matched.',
+        at: 32,
+      },
+      {
+        title: 'Add the payment details',
+        detail: 'Choose the Payment Type and Payment Terms if you know them.',
+        at: 36.2,
+      },
+      {
+        title: 'Tap Create Purchase Invoice to save',
+        detail: 'The purchase is saved as a draft for you to check.',
+        at: 40.4,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'On a phone',
+        detail: 'Tap Take Photo to photograph the invoice straight away.',
+      },
+    ],
+    related: ['record-a-purchase', 'add-a-supplier', 'count-and-adjust-stock'],
+    order: 9,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'create-a-sub-recipe',
+    title: 'Set up a sub-recipe',
+    summary: 'Create a prepared ingredient, such as a sauce or dough, with its own recipe and stock, made in batches.',
+    intro: [
+      'A sub-recipe is something your kitchen makes from raw ingredients and then uses in dishes: a sauce, a dough, a dressing. It has its own recipe and its own stock, and it is made in batches.',
+      'Create it in Catalog as an item with Item Type set to Ingredient, the sub-recipe box ticked, Track Inventory on and a primary unit such as ml or g. After saving, its recipe lives under Menu Engineering > Sub-Recipes: add what goes into one batch and set the yield, which is how much one batch makes.',
+      'Produce Batch adds the sub-recipe to stock and takes the raw ingredients out. In other recipes, pick the sub-recipe as an ingredient like any other stock item.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['recipes', 'ingredients', 'stock', 'kitchen'],
+    video: { src: `${VIDEO_BASE}/create-a-sub-recipe.mp4`, poster: '/academy/posters/create-a-sub-recipe.jpg', seconds: 55.6 },
+    steps: [
+      {
+        title: 'Open Catalog, tap Add Menu Item',
+        detail: 'A sub-recipe is a prepared ingredient, like a sauce or a dough.',
+        at: 2.6,
+      },
+      {
+        title: 'Type its name',
+        detail: 'Use the name your kitchen uses for it.',
+        at: 6.8,
+      },
+      {
+        title: 'Set Item Type to Ingredient',
+        detail: 'Item Type is in the Pricing box on the right.',
+        at: 11,
+      },
+      {
+        title: 'Tick the sub-recipe box',
+        detail: 'It then gets its own recipe and stock, and is made in batches.',
+        at: 15.2,
+      },
+      {
+        title: 'Turn on Track Inventory',
+        detail: 'So the app keeps count of how much you have made.',
+        at: 19.4,
+      },
+      {
+        title: 'Choose the Primary Unit',
+        detail: 'The unit you stock and use it in, such as ml or g.',
+        at: 23.6,
+      },
+      {
+        title: 'Tap Create Item to save it',
+        detail: 'After saving, open its Recipe page to say what goes in.',
+        at: 27.8,
+      },
+      {
+        title: 'In Sub-Recipes, tap Edit Recipe',
+        detail: 'Sub-Recipes is under Menu Engineering. Here is one already set up.',
+        at: 32,
+      },
+      {
+        title: 'Add what goes into one batch',
+        detail: 'Tap Add Ingredient for each one and enter its quantity.',
+        at: 36.2,
+      },
+      {
+        title: 'Set the yield',
+        detail: 'How much one batch makes. Here one batch makes 500 ml.',
+        at: 40.4,
+      },
+      {
+        title: 'Produce Batch adds it to stock',
+        detail: 'Making a batch takes the raw ingredients out of stock.',
+        at: 44.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Use it in a dish',
+        detail: 'Add the sub-recipe to a menu item’s recipe like any other ingredient. In the ingredient list it is marked with a bowl.',
+      },
+    ],
+    related: ['map-a-recipe', 'count-and-adjust-stock', 'record-a-purchase'],
+    order: 10,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'map-a-recipe',
+    title: 'Add a recipe to an item',
+    summary: 'List the ingredients in a menu item, so each sale takes them out of stock and Till shows the food cost and margin.',
+    intro: [
+      'Without a recipe, nothing leaves stock when an item sells. Add one, and every sale takes its ingredients out of stock, so your stock counts and food cost follow what you actually sell.',
+      'Open the item in Catalog, go to its Recipe page and use the Full Editor. Add one line for each ingredient with how much one item uses. A sub-recipe, marked with a bowl, can be an ingredient too. Set the yield: how much the recipe makes, which for one drink is 1 portion.',
+      'While you build it, the editor shows the food cost of one portion and the margin on the selling price. Tap Save Recipe to finish.',
+    ],
+    topic: 'kitchen-stock',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['recipes', 'ingredients', 'stock', 'costs', 'catalog'],
+    video: { src: `${VIDEO_BASE}/map-a-recipe.mp4`, poster: '/academy/posters/map-a-recipe.jpg', seconds: 59.8 },
+    steps: [
+      {
+        title: 'Find the menu item',
+        detail: 'In Catalog, type its name in the search box. Here: Iced Latte.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap Edit on the item',
+        detail: 'Edit is in the Actions column on the right.',
+        at: 6.8,
+      },
+      {
+        title: 'Open the Recipe page',
+        detail: 'It is in the list on the left of the edit form.',
+        at: 11,
+      },
+      {
+        title: 'Tap Full Editor',
+        detail: 'With no recipe, nothing leaves stock when this item sells.',
+        at: 15.2,
+      },
+      {
+        title: 'Tap Add Ingredient',
+        detail: 'Add one line for each ingredient that goes into the item.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Select ingredient',
+        detail: 'A list of your stock items opens.',
+        at: 23.6,
+      },
+      {
+        title: 'Search and tap the ingredient',
+        detail: 'Type part of the name, then tap it. Here: Fresh Milk.',
+        at: 27.8,
+      },
+      {
+        title: 'Enter how much one item uses',
+        detail: 'Here 0.2 liter of milk, which is 200 ml. The unit is in the next box.',
+        at: 32,
+      },
+      {
+        title: 'Add the other ingredients',
+        detail: 'A sub-recipe, marked with a bowl, can be an ingredient too.',
+        at: 36.2,
+      },
+      {
+        title: 'Check the yield',
+        detail: 'How much the recipe makes. For one drink: 1 portion.',
+        at: 40.4,
+      },
+      {
+        title: 'See the cost and profit',
+        detail: 'The food cost of one portion, and the margin on the selling price.',
+        at: 44.6,
+      },
+      {
+        title: 'Tap Save Recipe to finish',
+        detail: 'From then on, each one sold takes these ingredients from stock.',
+        at: 48.8,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Mind the unit',
+        detail: 'The unit sits next to the quantity. Here milk is entered as 0.2 liter, which is 200 ml.',
+      },
+    ],
+    related: ['create-a-sub-recipe', 'count-and-adjust-stock', 'record-a-purchase'],
+    order: 11,
+    updated: '2026-12-08',
+  },
 ]

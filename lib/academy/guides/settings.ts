@@ -4,6 +4,123 @@ const VIDEO_BASE = 'https://qrhdoknzgtrzfqbvrmpl.supabase.co/storage/v1/object/p
 
 export const settingsGuides: AcademyGuide[] = [
   {
+    slug: 'update-company-info',
+    title: 'Update company info',
+    summary: 'Change your logo, address and phone in Company, and choose which of them print on receipts.',
+    intro: [
+      'Your company details print on receipts, so keep them right when you move, change number or get a new logo.',
+      'In the back office, open Company and tap Edit Company Info. Replace Logo takes a JPG, PNG or WebP picture up to 5MB. Type the address as it should print, and put the mobile number in Phone. Then tap Save Changes: the details are saved for every outlet.',
+      'What prints is set in Settings > Receipt Settings. Branding prints your logo and name, and Show Phone prints your number. Turn the contact details on or off there.',
+    ],
+    topic: 'settings',
+    roles: ['owner'],
+    level: 'advanced',
+    tags: ['settings', 'receipt', 'company'],
+    video: { src: `${VIDEO_BASE}/update-company-info.mp4`, poster: '/academy/posters/update-company-info.jpg', seconds: 38.8 },
+    steps: [
+      {
+        title: 'Open Company, tap Edit Company Info',
+        detail: 'Company is in the back office menu on the left.',
+        at: 2.6,
+      },
+      {
+        title: 'Change the logo with Replace Logo',
+        detail: 'Pick a JPG, PNG or WebP picture, up to 5MB.',
+        at: 6.8,
+      },
+      {
+        title: 'Edit the Address',
+        detail: 'Type the address as it should print. Here: add a comma.',
+        at: 11,
+      },
+      {
+        title: 'The mobile number goes in Phone',
+        detail: 'Change it the same way if your number changes.',
+        at: 15.2,
+      },
+      {
+        title: 'Then tap Save Changes',
+        detail: 'Your new details are saved for every outlet.',
+        at: 19.4,
+      },
+      {
+        title: 'Receipts print your logo and name',
+        detail: 'In Settings > Receipt Settings, under Branding.',
+        at: 23.6,
+      },
+      {
+        title: 'Show Phone prints your number',
+        detail: 'Turn the contact details on or off for receipts here.',
+        at: 27.8,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Change them any time',
+        detail: 'Come back to Company and tap Edit Company Info whenever your details change.',
+      },
+    ],
+    related: ['set-cut-off-time', 'printer-settings', 'reprint-a-receipt'],
+    order: 1,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'set-cut-off-time',
+    title: 'Set the business day cut-off',
+    summary: 'Choose when your business day ends, so sales after midnight count for the day before in reports and dashboards.',
+    intro: [
+      'If you trade past midnight, a sale at 1:00 AM belongs to last night’s takings, not to the new day. The cut-off time decides that: orders placed before it belong to the previous business day.',
+      'Business Day Settings are on the Company page in the back office. The current setting shows when the day ends now. Pick a new Business Day Cutoff Time: Midnight, 3:00 AM, 5:00 AM (Recommended) or 6:00 AM. Choose a time after you close for good.',
+      'Tap Save Cutoff Time. Reports and dashboards use the new time from then on.',
+    ],
+    topic: 'settings',
+    roles: ['owner'],
+    level: 'advanced',
+    tags: ['settings', 'reports', 'end-of-day', 'daily-session'],
+    video: { src: `${VIDEO_BASE}/set-cut-off-time.mp4`, poster: '/academy/posters/set-cut-off-time.jpg', seconds: 34.6 },
+    steps: [
+      {
+        title: 'Open Company in the back office',
+        detail: 'Business Day Settings are further down this page.',
+        at: 2.6,
+      },
+      {
+        title: 'What the cut-off time does',
+        detail: 'Sales after midnight count for the day before, until this time.',
+        at: 6.8,
+      },
+      {
+        title: 'Check the current setting',
+        detail: 'Here the business day ends at 5:00 AM the next morning.',
+        at: 11,
+      },
+      {
+        title: 'Find the Business Day Cutoff Time',
+        detail: 'Midnight, 3:00 AM, 5:00 AM (Recommended) or 6:00 AM.',
+        at: 15.2,
+      },
+      {
+        title: 'Pick the time you close for good',
+        detail: 'Here: 6:00 AM, so a 4:00 AM sale counts for yesterday.',
+        at: 19.4,
+      },
+      {
+        title: 'Then tap Save Cutoff Time',
+        detail: 'Reports and dashboards use the new time from then on.',
+        at: 23.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'An example',
+        detail: 'With a 6:00 AM cut-off, a sale at 4:00 AM counts for yesterday.',
+      },
+    ],
+    related: ['close-the-day', 'read-the-z-report', 'update-company-info'],
+    order: 2,
+    updated: '2026-12-08',
+  },
+  {
     slug: 'enable-disable-order-source',
     title: 'Turn order sources on or off',
     summary: 'Choose which delivery platforms staff can pick as the order source on the POS, for every till at once.',
@@ -66,7 +183,7 @@ export const settingsGuides: AcademyGuide[] = [
       },
     ],
     related: ['delivery-order', 'aggregator-commission', 'menus-by-order-source'],
-    order: 1,
+    order: 3,
     updated: '2026-12-08',
   },
   {
@@ -136,7 +253,7 @@ export const settingsGuides: AcademyGuide[] = [
       },
     ],
     related: ['enable-disable-order-source', 'delivery-order', 'view-sales-report'],
-    order: 2,
+    order: 4,
     updated: '2026-12-08',
   },
   {
@@ -192,7 +309,7 @@ export const settingsGuides: AcademyGuide[] = [
       },
     ],
     related: ['dark-and-light-mode', 'switch-user-and-clock-in', 'open-shift'],
-    order: 3,
+    order: 5,
     updated: '2026-12-08',
   },
   {
@@ -248,7 +365,160 @@ export const settingsGuides: AcademyGuide[] = [
       },
     ],
     related: ['change-language', 'open-shift', 'switch-user-and-clock-in'],
-    order: 4,
+    order: 6,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'terminal-settings',
+    title: 'Set up a terminal',
+    summary: 'Choose which payment methods a POS device takes and what it may do, such as voiding orders or applying discounts.',
+    intro: [
+      'Each POS device has its own settings in the back office. They decide how the device takes payment and which jobs can be done on it, whoever is signed in.',
+      'Open the device from Terminals with Details, then the Settings tab. Payment Methods turns Cash and Card on or off, and at least one must stay on. Device Permissions has three switches: Can Manage Sessions, Can Void Orders and Can Apply Discounts.',
+      'These switches apply to the device, not to a person. Untick Can Void Orders and nobody can void orders on that device. Tap Save Settings, and the change reaches the device when it next syncs.',
+    ],
+    topic: 'settings',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['devices', 'settings', 'permissions', 'void', 'discount'],
+    video: { src: `${VIDEO_BASE}/terminal-settings.mp4`, poster: '/academy/posters/terminal-settings.jpg', seconds: 43 },
+    steps: [
+      {
+        title: 'Open Terminals',
+        detail: 'In the back office, Terminals lists every POS device.',
+        at: 2.6,
+      },
+      {
+        title: 'Find the device',
+        detail: 'Type its name. The name is shown on the device too.',
+        at: 6.8,
+      },
+      {
+        title: 'Tap Details',
+        detail: 'It opens everything about this one device.',
+        at: 11,
+      },
+      {
+        title: 'Open the Settings tab',
+        detail: 'Next to Overview at the top of the window.',
+        at: 15.2,
+      },
+      {
+        title: 'Choose the payment methods',
+        detail: 'Tick Cash, Card, or both. At least one must stay on.',
+        at: 19.4,
+      },
+      {
+        title: 'Choose what this device may do',
+        detail: 'Manage sessions, void orders, apply discounts.',
+        at: 23.6,
+      },
+      {
+        title: 'Untick Can Void Orders',
+        detail: 'Now nobody can void orders on this device.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Save Settings',
+        detail: 'The change reaches the device when it next syncs.',
+        at: 32,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'For one person, use roles',
+        detail: 'The device switches cover everyone on that device. To decide what each person may do, see Set role permissions.',
+      },
+    ],
+    related: ['set-role-permissions', 'deactivate-a-device', 'void-a-whole-order'],
+    order: 7,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'printer-settings',
+    title: 'Set up printers',
+    summary: 'Pick the receipt, bill and kitchen printers on the computer they are connected to, test them and save.',
+    intro: [
+      'Till prints three kinds of paper: the receipt after the guest has paid, the bill before payment, and kitchen tickets (KOT) for the cooks. Each has its own tab in Settings > Printer Settings, and each can go to its own printer.',
+      'Set printers up on the computer the printers are attached to. Printing needs the QZ Tray app on that computer: check it shows as connected, and tap Reconnect if not. Then pick the printer and paper width on each tab, and print a test.',
+      'On the Bill Printer tab, the print device can send bills from tablets to a printer of their own. On the Kitchen Printer tab, each station, such as the grill or desserts, can print on its own printer. Tap Save Settings after you change anything.',
+    ],
+    topic: 'settings',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['printing', 'receipt', 'bill', 'kitchen', 'settings'],
+    video: { src: `${VIDEO_BASE}/printer-settings.mp4`, poster: '/academy/posters/printer-settings.jpg', seconds: 55.6 },
+    steps: [
+      {
+        title: 'Open Printer Settings',
+        detail: 'Settings, then Printer Settings, on the computer with the printers.',
+        at: 2.6,
+      },
+      {
+        title: 'Check QZ Tray is connected',
+        detail: 'Printing needs the QZ Tray app on this computer. Tap Reconnect if not.',
+        at: 6.8,
+      },
+      {
+        title: 'Receipt Printer',
+        detail: 'Prints the receipt after the guest has paid.',
+        at: 11,
+      },
+      {
+        title: 'Pick the printer',
+        detail: 'Printers attached to this computer appear in this list.',
+        at: 15.2,
+      },
+      {
+        title: 'Choose the paper width',
+        detail: '80mm is the standard roll, 58mm the compact one.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Test Receipt to check',
+        detail: 'It prints a sample once a printer is connected.',
+        at: 23.6,
+      },
+      {
+        title: 'Bill Printer',
+        detail: 'Prints the bill before payment, when a guest asks for the check.',
+        at: 27.8,
+      },
+      {
+        title: 'Bills from tablets',
+        detail: 'On the print device, give tablet bills their own printer.',
+        at: 32,
+      },
+      {
+        title: 'Kitchen Printer',
+        detail: 'Prints the kitchen tickets (KOT) for the cooks.',
+        at: 36.2,
+      },
+      {
+        title: 'Send each station to a printer',
+        detail: 'Grill, desserts and so on can each print on their own printer.',
+        at: 40.4,
+      },
+      {
+        title: 'Tap Save Settings',
+        detail: 'After you change anything, this keeps your choices.',
+        at: 44.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Paper width',
+        detail: '80mm is the standard roll and 58mm the compact one. Pick the width that is in the printer.',
+      },
+    ],
+    troubleshooting: [
+      {
+        title: 'No printers in the list',
+        detail: 'The list shows printers attached to this computer through QZ Tray. Check QZ Tray is running and connected, then tap Reconnect.',
+      },
+    ],
+    related: ['print-the-bill', 'reprint-a-receipt', 'create-a-kitchen-station'],
+    order: 8,
     updated: '2026-12-08',
   },
   {
@@ -304,7 +574,7 @@ export const settingsGuides: AcademyGuide[] = [
       },
     ],
     related: ['deactivate-a-user', 'switch-user-and-clock-in', 'change-language'],
-    order: 5,
+    order: 9,
     updated: '2026-12-08',
   },
 ]

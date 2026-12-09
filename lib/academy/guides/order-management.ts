@@ -455,4 +455,136 @@ export const orderManagementGuides: AcademyGuide[] = [
     order: 6,
     updated: '2026-12-08',
   },
+  {
+    slug: 'export-orders',
+    title: 'Export orders to Excel',
+    summary: 'Filter Order History by status, order type and dates, then save every matching order to an Excel file.',
+    intro: [
+      'Your accountant, a delivery partner or your own spreadsheet may need a list of orders. Export Orders saves them to an Excel file in one tap.',
+      'Set the filters first: status, order type and dates. The export includes every order that matches, not only the page you can see, so check the order count before you tap Export Orders.',
+      'The file has one row per order, with columns such as date, customer, order type, payment, cash, card, tip and total. The top of the file lists the filters you used and the number of orders.',
+    ],
+    topic: 'order-management',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['orders', 'export', 'history', 'filter', 'reports'],
+    video: { src: `${VIDEO_BASE}/export-orders.mp4`, poster: '/academy/posters/export-orders.jpg', seconds: 43 },
+    steps: [
+      {
+        title: 'Open Orders',
+        detail: 'Tap Orders in the left menu. Order History lists every order.',
+        at: 2.6,
+      },
+      {
+        title: 'Filter by status',
+        detail: 'Pick Completed to export only paid orders.',
+        at: 6.8,
+      },
+      {
+        title: 'Filter by order type',
+        detail: 'Dine In, Takeaway or Delivery. Here: Takeaway.',
+        at: 11,
+      },
+      {
+        title: 'Pick the dates',
+        detail: 'Today, Yesterday, Last 7 Days, Last 30 Days or a custom range.',
+        at: 15.2,
+      },
+      {
+        title: 'Check how many orders match',
+        detail: 'The export includes every matching order, not just this page.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Export Orders',
+        detail: 'It is at the top right of the Orders page.',
+        at: 23.6,
+      },
+      {
+        title: 'The Excel file is downloaded',
+        detail: 'The message says how many orders went into the file.',
+        at: 27.8,
+      },
+      {
+        title: 'What is in the file',
+        detail: 'One row per order with these columns, plus branch, device, cash, card and tip.',
+        at: 32,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Completed means paid',
+        detail: 'Filter by Completed to export only paid orders.',
+      },
+    ],
+    related: ['default-order-filters', 'find-an-order', 'view-sales-report'],
+    order: 7,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'default-order-filters',
+    title: 'Save your order filters',
+    summary: 'Make the Orders page open with your own status, order type and date filters every time, on this device.',
+    intro: [
+      'If you check the same orders every shift, for example open takeaway orders from the last week, you do not need to set the filters each time. Save them as your default and Orders opens with them already picked.',
+      'Set the status, order type and dates, then tap Save as my default. The default is only for you, on this device. Other staff keep their own view.',
+      'Change the filters any time and save again to update your default. Reset my default takes Orders back to opening with no filters.',
+    ],
+    topic: 'order-management',
+    roles: ['cashier', 'manager'],
+    level: 'everyday',
+    tags: ['orders', 'filter', 'history'],
+    video: { src: `${VIDEO_BASE}/default-order-filters.mp4`, poster: '/academy/posters/default-order-filters.jpg', seconds: 43 },
+    steps: [
+      {
+        title: 'Open Orders',
+        detail: 'Tap Orders in the left menu. The filters sit above Order History.',
+        at: 2.6,
+      },
+      {
+        title: 'Pick a status',
+        detail: 'For example Open, to see orders still waiting for payment.',
+        at: 6.8,
+      },
+      {
+        title: 'Pick an order type',
+        detail: 'Dine In, Takeaway or Delivery. Here: Takeaway.',
+        at: 11,
+      },
+      {
+        title: 'Pick the dates',
+        detail: 'Today, Yesterday, Last 7 Days or more. Here: Last 7 Days.',
+        at: 15.2,
+      },
+      {
+        title: 'Tap Save as my default',
+        detail: 'Only for you, on this device. Other staff keep their own view.',
+        at: 19.4,
+      },
+      {
+        title: 'Your default is saved',
+        detail: 'Orders will now open with these filters for you.',
+        at: 23.6,
+      },
+      {
+        title: 'Next time you open Orders',
+        detail: 'The page opens with Open, Takeaway and Last 7 Days already picked.',
+        at: 27.8,
+      },
+      {
+        title: 'To go back, tap Reset my default',
+        detail: 'Orders then opens with no filters, the way it always did.',
+        at: 32,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Only on this device',
+        detail: 'Your default is kept on this device. On another device, Orders opens the usual way until you save there too.',
+      },
+    ],
+    related: ['export-orders', 'find-an-order', 'reprint-a-receipt'],
+    order: 8,
+    updated: '2026-12-08',
+  },
 ]

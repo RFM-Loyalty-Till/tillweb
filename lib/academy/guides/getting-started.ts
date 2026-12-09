@@ -485,4 +485,75 @@ export const gettingStartedGuides: AcademyGuide[] = [
     order: 6,
     updated: '2026-11-24',
   },
+  {
+    slug: 'edit-opening-float',
+    title: 'Fix the opening float',
+    summary: 'Correct the opening cash of today’s session when the wrong float was typed, so the expected cash in the drawer is right.',
+    intro: [
+      'The opening cash, or float, is what was in the drawer when the day began. Till adds cash sales and pay-ins to it and takes away expenses to work out Expected in Drawer. If the float was typed wrong, every cash count that day is off by the same amount.',
+      'Fix it from the Daily Session card in Shift Management with Edit float. Type the cash that was really in the drawer and say why. The reason is required and is kept in the audit log.',
+      'Once saved, Opening Cash shows the new amount and Expected in Drawer moves with it. Use the new figure when you count the cash at close.',
+    ],
+    topic: 'getting-started',
+    roles: ['manager', 'owner'],
+    level: 'everyday',
+    tags: ['float', 'opening-cash', 'cash', 'daily-session', 'mistakes'],
+    video: { src: `${VIDEO_BASE}/edit-opening-float.mp4`, poster: '/academy/posters/edit-opening-float.jpg', seconds: 47.2 },
+    steps: [
+      {
+        title: 'Open Shift Management',
+        detail: 'The Daily Session card shows the day that is open now.',
+        at: 2.6,
+      },
+      {
+        title: 'Check the Opening Cash',
+        detail: 'It shows the cash that was in the drawer when the day began.',
+        at: 6.8,
+      },
+      {
+        title: 'Note Expected in Drawer',
+        detail: 'Opening cash plus cash sales and pay-ins, minus expenses.',
+        at: 11,
+      },
+      {
+        title: 'Tap Edit float',
+        detail: 'The small link next to the opening cash amount.',
+        at: 15.2,
+      },
+      {
+        title: 'Type the right amount',
+        detail: 'Enter the cash that was really in the drawer, for example 500.',
+        at: 19.4,
+      },
+      {
+        title: 'Say why you changed it',
+        detail: 'A reason is required. It is kept in the audit log.',
+        at: 23.6,
+      },
+      {
+        title: 'Tap Save',
+        detail: 'The new float applies to today’s session.',
+        at: 27.8,
+      },
+      {
+        title: 'Opening Cash is updated',
+        detail: 'It now shows AED 500.00.',
+        at: 32,
+      },
+      {
+        title: 'Expected in Drawer goes up too',
+        detail: 'It now includes the corrected opening cash.',
+        at: 36.2,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Every change is recorded',
+        detail: 'Each float change and its reason stay in the session’s audit log, including a change back.',
+      },
+    ],
+    related: ['open-the-day', 'close-the-day', 'cash-in-and-out'],
+    order: 7,
+    updated: '2026-12-08',
+  },
 ]

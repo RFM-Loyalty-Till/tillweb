@@ -328,4 +328,156 @@ export const reportsGuides: AcademyGuide[] = [
     order: 4,
     updated: '2026-11-24',
   },
+  {
+    slug: 'dashboard-sales-details',
+    title: 'Read today’s sales on the Dashboard',
+    summary: 'See today’s sales, orders, average spend, best sellers, busy hours and order sources on the Dashboard.',
+    intro: [
+      'The Dashboard is the first page of the back office, and it shows the day at a glance. Owners and managers can check it any time, without waiting for the end of the day.',
+      'Set the date range to Today, or Last 7 Days, Last 30 Days or a custom range. The cards at the top show Total Sales, Total Orders and the average order value. Below them, the sales detail breaks the money down into gross and net sales, tax, cash and card, and shows orders not paid yet.',
+      'Further down are order status, top selling items, sales by hour with the peak hour, and orders and sales by order source. Tap the refresh button at the top right for the latest numbers.',
+    ],
+    topic: 'reports',
+    roles: ['owner', 'manager'],
+    level: 'everyday',
+    tags: ['reports', 'sales', 'dashboard', 'best-sellers'],
+    video: { src: `${VIDEO_BASE}/dashboard-sales-details.mp4`, poster: '/academy/posters/dashboard-sales-details.jpg', seconds: 55.6 },
+    steps: [
+      {
+        title: 'Open the Dashboard',
+        detail: 'Tap Dashboard at the top of the left menu.',
+        at: 2.6,
+      },
+      {
+        title: 'Check the date range',
+        detail: 'Tap the date button to switch period.',
+        at: 6.8,
+      },
+      {
+        title: 'Choose Today',
+        detail: 'Or Last 7 Days, Last 30 Days, or a Custom Range.',
+        at: 11,
+      },
+      {
+        title: 'Total Sales',
+        detail: 'Money taken on completed orders today, tax included.',
+        at: 15.2,
+      },
+      {
+        title: 'Total Orders',
+        detail: 'All orders placed today, and how many are completed.',
+        at: 19.4,
+      },
+      {
+        title: 'Average order value',
+        detail: 'What a guest spends per order, on average.',
+        at: 23.6,
+      },
+      {
+        title: 'The sales detail',
+        detail: 'Open orders not paid yet, gross and net sales, tax, cash and card.',
+        at: 27.8,
+      },
+      {
+        title: 'Order status',
+        detail: 'How many orders are completed, open, voided or refunded.',
+        at: 32,
+      },
+      {
+        title: 'Top selling items',
+        detail: 'Your best sellers today, with quantity and sales.',
+        at: 36.2,
+      },
+      {
+        title: 'Sales by hour',
+        detail: 'Your busiest hours. The peak hour is shown under the chart.',
+        at: 40.4,
+      },
+      {
+        title: 'Order sources',
+        detail: 'Orders and sales from each channel: dine in, takeaway, delivery.',
+        at: 44.6,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Total Sales includes tax',
+        detail: 'Total Sales counts money taken on completed orders, tax included. Net sales are in the sales detail below the cards.',
+      },
+    ],
+    related: ['view-sales-report', 'best-selling-items', 'read-the-z-report'],
+    order: 5,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'email-reports',
+    title: 'Get reports by email',
+    summary: 'Have the daily flash, weekly or month-end report emailed to your team, as Excel or PDF, at a time you choose.',
+    intro: [
+      'Instead of signing in to check the numbers, have Till email them. Each email covers the last finished day, week or month.',
+      'In Settings > Email reports, keep Send these reports ticked and choose how often: Daily flash, Weekly report or Month-end report. For each, tick the reports to include, such as Sales Report, Sales Summary or Z Report, and set the time the email goes out.',
+      'Choose Excel or PDF for the attachment, add each address that should get the reports, then tap Save. Reports are emailed on schedule from then on.',
+    ],
+    topic: 'reports',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['reports', 'email', 'z-report', 'sales'],
+    video: { src: `${VIDEO_BASE}/email-reports.mp4`, poster: '/academy/posters/email-reports.jpg', seconds: 47.2 },
+    steps: [
+      {
+        title: 'Open Settings, then Email reports',
+        detail: 'It is in the Operations group on the left.',
+        at: 2.6,
+      },
+      {
+        title: 'Keep "Send these reports" ticked',
+        detail: 'This switches the scheduled emails on.',
+        at: 6.8,
+      },
+      {
+        title: 'Choose how often',
+        detail: 'Daily flash, Weekly report and Month-end report. Tick the ones you want.',
+        at: 11,
+      },
+      {
+        title: 'Tick the reports to include',
+        detail: 'Sales Report, Sales Summary or Z Report. Here: add Sales Summary.',
+        at: 15.2,
+      },
+      {
+        title: 'Set the Send at time',
+        detail: 'The local time the email goes out. Here: 7:00 in the morning.',
+        at: 19.4,
+      },
+      {
+        title: 'Choose the attachment format',
+        detail: 'Excel or PDF. Here: Excel.',
+        at: 23.6,
+      },
+      {
+        title: 'Type the email address',
+        detail: 'Who should get the reports.',
+        at: 27.8,
+      },
+      {
+        title: 'Tap Add',
+        detail: 'The address joins the Recipients list. Add as many as you need.',
+        at: 32,
+      },
+      {
+        title: 'Then tap Save',
+        detail: 'Reports are emailed on schedule from then on.',
+        at: 36.2,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Add as many people as you need',
+        detail: 'Type an address and tap Add for each person. They all appear in the Recipients list.',
+      },
+    ],
+    related: ['view-sales-report', 'read-the-z-report', 'dashboard-sales-details'],
+    order: 6,
+    updated: '2026-12-08',
+  },
 ]

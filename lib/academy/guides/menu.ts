@@ -779,4 +779,180 @@ export const menuGuides: AcademyGuide[] = [
     order: 10,
     updated: '2026-12-08',
   },
+  {
+    slug: 'menus-by-order-source',
+    title: 'Give each order source its own menu',
+    summary: 'Link a menu to an order source such as Deliveroo, so the POS picks that menu by itself for those orders.',
+    intro: [
+      'Delivery platforms often need their own menu, with different prices or fewer items. Link a menu to an order source, and the POS switches to it whenever staff pick that source.',
+      'Each menu has a Link to Order Source setting in Settings > Menus. Fulfillment type is optional: leave it on Any / Not Specified and the order source decides.',
+      'On the POS, staff tap Delivery and pick the order source. The linked menu is chosen on its own, so nobody has to remember which menu goes with which platform. Other sources keep their own menus.',
+    ],
+    topic: 'menu',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['menu', 'order-sources', 'aggregator', 'delivery', 'price'],
+    video: { src: `${VIDEO_BASE}/menus-by-order-source.mp4`, poster: '/academy/posters/menus-by-order-source.jpg', seconds: 59.8 },
+    steps: [
+      {
+        title: 'Each menu has an order source',
+        detail: 'In Settings > Menus, the line under each menu name shows its order source.',
+        at: 2.6,
+      },
+      {
+        title: 'New menu? Tap Create Menu',
+        detail: 'Give it a name and link it the same way. Here we use a menu we made.',
+        at: 6.8,
+      },
+      {
+        title: 'Tap the menu',
+        detail: 'Here: Deliveroo Menu (Academy). It has no order source yet.',
+        at: 11,
+      },
+      {
+        title: 'Tap Edit Menu',
+        detail: 'It is at the top right of the menu details.',
+        at: 15.2,
+      },
+      {
+        title: 'Link it to an order source',
+        detail: 'Under Link to Order Source, pick where orders come from. Here: Deliveroo.',
+        at: 19.4,
+      },
+      {
+        title: 'Fulfillment type is optional',
+        detail: 'Leave Any / Not Specified so the order source decides.',
+        at: 23.6,
+      },
+      {
+        title: 'Tap Save Changes',
+        detail: 'The menu is now used for every Deliveroo order.',
+        at: 27.8,
+      },
+      {
+        title: 'The menu shows Deliveroo',
+        detail: 'The line under the name now says Deliveroo.',
+        at: 32,
+      },
+      {
+        title: 'Open the POS',
+        detail: 'Tap POS in the left menu. Refresh the page if the POS was already open.',
+        at: 36.2,
+      },
+      {
+        title: 'Tap Delivery',
+        detail: 'The order source list appears under the order type.',
+        at: 40.4,
+      },
+      {
+        title: 'Pick the order source',
+        detail: 'Choose where the order came from. Here: Deliveroo.',
+        at: 44.6,
+      },
+      {
+        title: 'The POS picks the menu',
+        detail: 'Deliveroo Menu (Academy) is chosen on its own. Staff do nothing.',
+        at: 48.8,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'Refresh an open POS',
+        detail: 'The POS loads the menus when the page opens. If it was already open when you saved, refresh the page so it uses the new link.',
+      },
+    ],
+    related: ['enable-disable-order-source', 'aggregator-commission', 'delivery-order'],
+    order: 11,
+    updated: '2026-12-08',
+  },
+  {
+    slug: 'prices-by-order-source',
+    title: 'Set prices by order source',
+    summary: 'Charge a different price for an item on a delivery app’s menu, while takeaway and dine-in keep the normal price.',
+    intro: [
+      'Delivery apps take a commission, so many restaurants charge a little more on them. Give the item a price override on the menu linked to that order source, and only orders from that source pay it.',
+      'Open the menu in Settings > Menus and use Add Item Override on its Item Pricing tab. Find the item, type the new price and tap Add. The menu then shows the base price and the new one, with an Override tag.',
+      'On the POS, when staff pick that order source, the POS switches to the linked menu and the item card shows the menu price. Takeaway and Dine In still charge the normal price.',
+    ],
+    topic: 'menu',
+    roles: ['owner', 'manager'],
+    level: 'advanced',
+    tags: ['price', 'menu', 'order-sources', 'delivery', 'aggregator'],
+    video: { src: `${VIDEO_BASE}/prices-by-order-source.mp4`, poster: '/academy/posters/prices-by-order-source.jpg', seconds: 59.8 },
+    steps: [
+      {
+        title: 'Open the delivery menu',
+        detail: 'In Settings > Menus, tap the menu linked to the order source. Here: Deliveroo.',
+        at: 2.6,
+      },
+      {
+        title: 'Tap Add Item Override',
+        detail: 'It is on the Item Pricing tab of the menu.',
+        at: 6.8,
+      },
+      {
+        title: 'Find the item',
+        detail: 'Type its name. Here: Eggs Benedict (Academy), normally AED 42.',
+        at: 11,
+      },
+      {
+        title: 'Type the new price',
+        detail: 'Next to Override, type the price for this menu. Here: 48.',
+        at: 15.2,
+      },
+      {
+        title: 'Tap Add to save the price',
+        detail: 'Only this menu gets the new price. Other menus keep AED 42.',
+        at: 19.4,
+      },
+      {
+        title: 'Tap Done',
+        detail: 'Add more items first if you need to.',
+        at: 23.6,
+      },
+      {
+        title: 'The new price is on the menu',
+        detail: 'Base 42.00, now 48.00 with an Override tag. Tap the price to change it.',
+        at: 27.8,
+      },
+      {
+        title: 'Open the POS',
+        detail: 'Tap POS in the left menu.',
+        at: 32,
+      },
+      {
+        title: 'Tap Delivery',
+        detail: 'Then choose where the order came from.',
+        at: 36.2,
+      },
+      {
+        title: 'Pick the order source',
+        detail: 'Here: Deliveroo. The POS switches to the Deliveroo menu by itself.',
+        at: 40.4,
+      },
+      {
+        title: 'Open the category',
+        detail: 'Eggs Benedict is in Brunch (Academy).',
+        at: 44.6,
+      },
+      {
+        title: 'The card shows the menu price',
+        detail: 'AED 48 for Deliveroo orders. Takeaway and Dine In still charge AED 42.',
+        at: 48.8,
+      },
+    ],
+    goodToKnow: [
+      {
+        title: 'A whole menu at once',
+        detail: 'To raise every price on a menu, for example by 15%, use Base Price Adjustment instead of one override per item.',
+      },
+      {
+        title: 'Change it later',
+        detail: 'Tap the price on the menu’s Item Pricing tab to change the override.',
+      },
+    ],
+    related: ['menus-by-order-source', 'edit-item-price', 'aggregator-commission'],
+    order: 12,
+    updated: '2026-12-08',
+  },
 ]
